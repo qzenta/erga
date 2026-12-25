@@ -64,6 +64,7 @@ export default function ContactForm() {
       phone: String(data.get("phone") ?? ""),
       enquiryType: String(data.get("enquiryType") ?? ""),
       message: String(data.get("message") ?? ""),
+      website: String(data.get("website") ?? ""),
     };
 
     try {
@@ -105,7 +106,13 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-6" noValidate data-clarity-mask="true">
+      {/* Honeypot: visually hidden, dropped server-side when filled */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", height: 0, overflow: "hidden" }}>
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
       <Field label="Name" name="name" type="text" required error={errors.name} />
       <Field label="Email" name="email" type="email" required error={errors.email} />
       <Field label="Phone (optional)" name="phone" type="tel" />

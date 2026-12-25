@@ -176,7 +176,7 @@ export default function BondCalculator() {
   const [additionalStr, setAdditionalStr] = useState("0");
 
   // Numeric state for non-Rand inputs
-  const [interestRate, setInterestRate] = useState(11.25);
+  const [interestRate, setInterestRate] = useState(10.75);
   const [loanTerm, setLoanTerm] = useState(20);
 
   function handleAmountChange(

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     absolute: "Electrician Alberton | CoC & Electrical Services Gauteng — Erga",
   },
   description:
-    "Alberton's trusted electrician. Licensed inspection, transparent quoting, Certificate of Compliance (CoC) issuing, and emergency callouts across Gauteng. Book online in minutes.",
+    "Electrician in Alberton, serving Gauteng. On-site inspection, clear quotes, Certificates of Compliance (CoC) and emergency callouts. Book online in minutes.",
 };
 
 const howItWorks = [
@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     q: "Do you issue Certificates of Compliance (CoC)?",
-    a: "Yes — CoC issuing for property sales, transfers, and insurance is one of our core services. Mention that you need a CoC when you book.",
+    a: "Yes, we arrange them for property sales, transfers and insurance. After inspection and testing, a registered person issues the certificate. Mention that you need a CoC when you book.",
   },
   {
     q: "How soon will you get back to me?",
@@ -73,7 +73,7 @@ const catalog: { title: string; desc: string; icon: IconName }[] = [
   },
   {
     title: "Certificate of Compliance (CoC)",
-    desc: "CoC issuing for property sales, transfers, and insurance — inspection and remedial work included.",
+    desc: "For property sales, transfers and insurance. We inspect, quote any repairs, and a registered person issues the certificate.",
     icon: "certificate",
   },
   {
@@ -195,7 +195,7 @@ export default function ElectricalPage() {
               Meet Amos C. — Alberton&apos;s Trusted Electrician
             </h1>
             <p className="text-white/70 mb-8 leading-relaxed max-w-[62ch]" style={{ fontSize: "clamp(15px, 1.4vw, 17px)" }}>
-              Licensed inspection, transparent quoting, no surprises. Amos has served Alberton for over a decade — book him online in minutes.
+              On-site inspection, a clear quote, no surprises. Book Amos online in minutes.
             </p>
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               <Button href="#booking" variant="primary">
@@ -234,7 +234,7 @@ export default function ElectricalPage() {
             </Eyebrow>
             <h2 className="font-display text-[clamp(26px,3.4vw,40px)] text-navy">Electrical Services</h2>
             <p className="text-navy/55 text-[14px] mt-3 max-w-xl mx-auto">
-              Quote-based pricing tailored to your job — more services will be added over time.
+              Every job is quoted after an on-site inspection.
             </p>
           </Reveal>
 
@@ -366,7 +366,7 @@ export default function ElectricalPage() {
           <Reveal>
             <Eyebrow center>Ready to book?</Eyebrow>
             <h2 className="font-display text-white text-[clamp(26px,3.4vw,40px)] mb-5 leading-tight">
-              Get a licensed electrician out today
+              Book an electrician for your home or business
             </h2>
             <p className="text-white/65 text-[15px] mb-8 leading-relaxed max-w-[62ch] mx-auto">
               Transparent quoting, no surprises. Book online and we&apos;ll be in touch to confirm a time.

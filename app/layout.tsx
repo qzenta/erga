@@ -5,8 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileActionBar from "@/components/MobileActionBar";
-import GoogleAnalytics from "@/components/GoogleAnalytics";
-import MicrosoftClarity from "@/components/MicrosoftClarity";
+import AnalyticsConsent from "@/components/AnalyticsConsent";
 import { SITE } from "@/lib/site";
 
 const dmSans = DM_Sans({
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
     template: "%s | Erga",
   },
   description:
-    "Erga Electrical Services — Alberton's trusted electrician. Licensed inspection, transparent quoting, no surprises. Book online in minutes. Serving Alberton for over a decade.",
+    "Electrician in Alberton, serving Gauteng. On-site inspection and a clear quote before any work starts. Book a callout online in minutes.",
   keywords: [
     "electrician Alberton",
     "certificate of compliance Gauteng",
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Electrician Alberton | Erga Electrical Services",
     description:
-      "Erga Electrical Services — Alberton's trusted electrician. Licensed inspection, transparent quoting, no surprises. Book online in minutes.",
+      "Electrician in Alberton, serving Gauteng. On-site inspection and a clear quote before any work starts.",
     url: "https://www.erga.co.za",
     siteName: "Erga Electrical Services",
     locale: "en_ZA",
@@ -64,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Electrician Alberton | Erga Electrical Services",
     description:
-      "Erga Electrical Services — Alberton's trusted electrician. Licensed inspection, transparent quoting, no surprises.",
+      "Electrician in Alberton, serving Gauteng. On-site inspection and a clear quote before any work starts.",
   },
 };
 
@@ -99,13 +98,12 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-white text-navy pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
-        <GoogleAnalytics />
-        <MicrosoftClarity />
         <Navbar />
         <main className="flex-1 flex flex-col">{children}</main>
         <Footer />
         <WhatsAppButton />
         <MobileActionBar />
+        <AnalyticsConsent />
       </body>
     </html>
   );

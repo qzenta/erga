@@ -121,7 +121,9 @@ function notificationHtml(data: {
 </html>`;
 }
 
-function autoReplyHtml(name: string, timestamp: string) {
+/* Fixed wording only: nothing the visitor typed may appear here, because this
+   goes to whatever address was typed. */
+function autoReplyHtml(timestamp: string) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -136,7 +138,7 @@ function autoReplyHtml(name: string, timestamp: string) {
         </tr>
         <tr>
           <td style="padding:28px 28px 20px;">
-            <p style="margin:0 0 14px;font-size:17px;font-weight:600;color:#0f172a;">Thank you, ${esc(name)}.</p>
+            <p style="margin:0 0 14px;font-size:17px;font-weight:600;color:#0f172a;">Thank you for contacting Erga.</p>
             <p style="margin:0 0 12px;font-size:13px;color:#475569;line-height:1.65;">
               We've received your enquiry and will be in touch shortly.
             </p>
@@ -198,9 +200,10 @@ export async function POST(req: NextRequest) {
 
   // Destructure plainly, then derive cleaned strings below — a missing form
   // field arrives as null (not undefined), so `?? ""` guards every read.
-  const { name, email, phone, enquiryType, message, _trap } = body;
+  const { name, email, phone, enquiryType, message, website } = body;
 
-  if (_trap) return NextResponse.json({ ok: true });
+  // Honeypot: real visitors never fill the hidden "website" field.
+  if (String(website ?? "").trim() !== "") return NextResponse.json({ ok: true });
 
   const nameClean = String(name ?? "").trim();
   const emailClean = String(email ?? "").trim();
@@ -243,28 +246,19 @@ export async function POST(req: NextRequest) {
   const timestamp = sast();
 
   try {
-    await Promise.all([
-      sendEmail({
-        to: { email: ERGA_EMAIL },
-        replyTo: { email: emailClean },
-        subject: `New enquiry from ${nameClean}${enquiryTypeClean ? ` — ${enquiryTypeClean}` : ""}`,
-        html: notificationHtml({
-          name: nameClean,
-          email: emailClean,
-          phone: phoneClean,
-          enquiryType: enquiryTypeClean,
-          message: messageClean,
-          timestamp,
-        }),
+    await sendEmail({
+      to: { email: ERGA_EMAIL },
+      replyTo: { email: emailClean },
+      subject: `New enquiry from ${nameClean}${enquiryTypeClean ? ` — ${enquiryTypeClean}` : ""}`,
+      html: notificationHtml({
+        name: nameClean,
+        email: emailClean,
+        phone: phoneClean,
+        enquiryType: enquiryTypeClean,
+        message: messageClean,
+        timestamp,
       }),
-      sendEmail({
-        to: { email: emailClean, name: nameClean },
-        subject: "We received your enquiry — Erga Properties",
-        html: autoReplyHtml(nameClean, timestamp),
-      }),
-    ]);
-
-    return NextResponse.json({ ok: true });
+    });
   } catch (err) {
     console.error("[contact/route] Brevo error:", err);
     return NextResponse.json(
@@ -272,4 +266,18 @@ export async function POST(req: NextRequest) {
       { status: 500 },
     );
   }
+
+  // Erga has the enquiry now, so a failed acknowledgement is logged and the
+  // visitor is not told that the message failed.
+  try {
+    await sendEmail({
+      to: { email: emailClean },
+      subject: "We received your enquiry: Erga",
+      html: autoReplyHtml(timestamp),
+    });
+  } catch (err) {
+    console.error("[contact/route] Acknowledgement not sent:", err);
+  }
+
+  return NextResponse.json({ ok: true });
 }

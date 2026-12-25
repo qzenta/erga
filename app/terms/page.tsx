@@ -39,7 +39,7 @@ export default function TermsPage() {
             </Block>
 
             <Block title="4. Enquiries Are Not Binding">
-              Submissions through our contact form, listings, or any other
+              Submissions through our contact form, booking form, or any other
               channel are enquiries only and do not constitute an offer,
               contract, or binding agreement between you and Erga Properties.
               Any engagement with Erga Properties as a tenant, landlord, or
@@ -49,7 +49,7 @@ export default function TermsPage() {
             <Block title="5. Accuracy of Content">
               While we take reasonable care to ensure information on the site
               is accurate, we make no warranty, express or implied, as to its
-              completeness or continued accuracy. Listings, fees, and service
+              completeness or continued accuracy. Fees and service
               descriptions are subject to change without notice.
             </Block>
 

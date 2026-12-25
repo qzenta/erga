@@ -2,7 +2,6 @@
   "permissions": {
     "allow": [
       "Bash(npm run *)",
-      "Bash(vercel --prod)",
       "Bash(npm install *)"
     ]
   }

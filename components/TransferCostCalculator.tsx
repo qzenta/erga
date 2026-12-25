@@ -10,14 +10,15 @@ function parseNum(s: string) {
   return Number(s.replace(/[^\d.]/g, "")) || 0;
 }
 
-/* SARS Transfer Duty table — 2024/25 */
+/* SARS transfer duty table, effective 1 April 2025 and unchanged for 2026/27.
+   Source: https://www.sars.gov.za/tax-rates/transfer-duty/ (checked 25 Dec 2026) */
 function transferDuty(price: number): number {
-  if (price <= 1_100_000) return 0;
-  if (price <= 1_512_500) return (price - 1_100_000) * 0.03;
-  if (price <= 2_117_500) return 12_375 + (price - 1_512_500) * 0.06;
-  if (price <= 2_722_500) return 48_675 + (price - 2_117_500) * 0.08;
-  if (price <= 12_100_000) return 97_075 + (price - 2_722_500) * 0.11;
-  return 1_128_600 + (price - 12_100_000) * 0.13;
+  if (price <= 1_210_000) return 0;
+  if (price <= 1_663_800) return (price - 1_210_000) * 0.03;
+  if (price <= 2_329_300) return 13_614 + (price - 1_663_800) * 0.06;
+  if (price <= 2_994_800) return 53_544 + (price - 2_329_300) * 0.08;
+  if (price <= 13_310_000) return 106_784 + (price - 2_994_800) * 0.11;
+  return 1_241_456 + (price - 13_310_000) * 0.13;
 }
 
 /* Simplified Law Society conveyancing tariff approximation */
@@ -95,7 +96,7 @@ export default function TransferCostCalculator() {
     <section className="bg-white">
       <div className="mx-auto max-w-5xl px-6 py-16">
         <p className="text-navy/60 text-sm mb-10 max-w-2xl">
-          Calculates Transfer Duty (SARS 2024/25 rates), estimated conveyancing attorney fees, deeds office levy, and optional bond registration costs.
+          Calculates Transfer Duty (SARS rates checked December 2026), estimated conveyancing attorney fees, deeds office levy, and optional bond registration costs.
         </p>
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-6">
@@ -190,7 +191,7 @@ export default function TransferCostCalculator() {
         )}
 
         <p className="text-xs text-navy/50 leading-relaxed border-l-2 border-gold/40 pl-4 italic mt-8">
-          Transfer Duty based on SARS 2024/25 rates. Conveyancing fees are estimates based on Law Society tariff guidelines. Actual attorney fees may vary. First-time home buyers purchasing for under R1,100,000 pay no Transfer Duty.
+          Transfer Duty uses the SARS table checked in December 2026. Conveyancing fees are estimates based on Law Society tariff guidelines. Actual attorney fees may vary. No Transfer Duty is payable on a purchase price up to R1,210,000.
         </p>
       </div>
     </section>

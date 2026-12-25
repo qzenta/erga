@@ -275,9 +275,9 @@ const DOCS: Document[] = [
   {
     slug: "rental-application-checklist",
     title: "Rental Application Checklist",
-    subtitle: "Documents required when applying to rent an Erga Properties managed unit",
+    subtitle: "What to have ready when you apply to rent an Erga Properties managed unit",
     intro:
-      "To process your rental application as quickly as possible, please ensure all of the following documents are submitted in full. Incomplete applications cannot be processed. All documents are treated with strict confidentiality in accordance with POPIA.",
+      "Use this list to get ready. Please do not send any of these documents by email or WhatsApp. After a viewing, Erga will tell you which ones are needed and how to hand them over safely.",
     sections: [
       {
         heading: "Identity Documents",
@@ -319,7 +319,7 @@ const DOCS: Document[] = [
       },
     ],
     footer:
-      "Submit your application to: info@erga.co.za | Subject line: RENTAL APPLICATION — [PROPERTY ADDRESS]\n\nProcessing time: 2–3 business days from receipt of complete application.",
+      "To enquire about a property, email info@erga.co.za with your name, number and the property you are interested in. Do not attach identity, income or bank documents.",
   },
 
   {

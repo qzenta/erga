@@ -142,7 +142,7 @@ export default function ElectricalBookingForm() {
         : "";
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <form onSubmit={handleSubmit} className="space-y-6" noValidate data-clarity-mask="true">
       {/* Honeypot — visually hidden; bots filling it are silently dropped server-side */}
       <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", height: 0, overflow: "hidden" }}>
         <label htmlFor="website">Website</label>

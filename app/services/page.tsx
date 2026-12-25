@@ -118,7 +118,7 @@ export default function ServicesPage() {
           </div>
 
           <p className="mt-12 text-center text-navy/55 text-[14px]">
-            Fee structures are competitive and tailored to your portfolio.{" "}
+            You get the scope and the fee in writing before you decide.{" "}
             <Link href="/contact" className="text-gold-deep underline underline-offset-4 hover:text-navy transition-colors">
               Contact us for a proposal.
             </Link>
@@ -130,16 +130,10 @@ export default function ServicesPage() {
       <section className="bg-cream py-16 border-t border-line text-16">
         <div className="mx-auto max-w-3xl px-6">
           <div className="flex items-start gap-5 flex-wrap mb-6">
-            {/* 10+ years badge — text only */}
-            <div className="border border-line bg-white px-6 py-5 shrink-0">
-              <p className="font-bold text-[40px] text-gold-deep leading-none">10+</p>
-              <p className="text-navy/60 text-[12px] mt-1">Years in property</p>
-            </div>
-
             <div className="min-w-[260px] flex-1">
               <p className="text-gold-deep text-[11px] tracking-[0.2em] uppercase font-semibold mb-3">Why owners choose Erga</p>
               <h2 className="text-navy text-[28px] md:text-[34px] font-bold mb-5 leading-tight">
-                Johannesburg&apos;s trusted property management partner
+                Property management with clear records
               </h2>
               <p className="text-navy/65 leading-relaxed text-[15px]">
                 Financial discipline, hands-on oversight, transparent reporting, and reliable rent collection — so your investment performs the way it should.
@@ -149,7 +143,6 @@ export default function ServicesPage() {
 
           <ul className="space-y-3 mb-8 max-w-2xl">
             {[
-              "Over a decade of hands-on property experience",
               "Serving owners and tenants across Gauteng",
               "Transparent monthly reporting, every month",
             ].map((point) => (
