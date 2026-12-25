@@ -153,7 +153,8 @@ body {
   background: var(--color-navy-deep);
   color: #fff;
   font-weight: 600;
-  transform: translateY(-100%);
+  /* A little past its own height, or a hairline shows at the top */
+  transform: translateY(-120%);
 }
 
 .skip-link:focus {
@@ -259,6 +260,79 @@ body {
     background: rgb(255 255 255 / 0.12);
   }
 
+  .text-link {
+    color: var(--color-gold-deep);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    padding: 13px 16px;
+    border: 1.5px solid #77819a;
+    background: #fff;
+    color: var(--color-navy);
+    font-size: 17px;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: #b91c1c;
+  }
+
+  .choice {
+    display: flex;
+    min-height: 58px;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 16px;
+    border: 1.5px solid #77819a;
+    cursor: pointer;
+    transition: background-color var(--speed-fast);
+  }
+
+  .choice:hover {
+    background: var(--color-mist);
+  }
+
+  .choice:has(:checked) {
+    border-color: var(--color-navy);
+    background: var(--color-mist);
+    box-shadow: inset 0 0 0 1px var(--color-navy);
+  }
+
+  .question > summary {
+    position: relative;
+    padding: 20px 44px 20px 0;
+    cursor: pointer;
+    font-size: 19px;
+    font-weight: 600;
+    list-style: none;
+  }
+
+  .question > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .question > summary::after {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    width: 11px;
+    height: 11px;
+    border-right: 2px solid var(--color-gold);
+    border-bottom: 2px solid var(--color-gold);
+    content: "";
+    transform: translateY(-70%) rotate(45deg);
+    transition: transform var(--speed-base);
+  }
+
+  .question[open] > summary::after {
+    transform: translateY(-25%) rotate(225deg);
+  }
+
   .home-hero {
     display: grid;
     padding-top: 72px;
@@ -269,7 +343,8 @@ body {
   .home-hero-photo {
     position: relative;
     order: -1;
-    height: min(56vh, 440px);
+    /* Short enough that the title shows above the cookie notice */
+    height: clamp(210px, 32vh, 300px);
     overflow: hidden;
   }
 
@@ -361,6 +436,10 @@ body {
   }
 
   @media (min-width: 640px) {
+    .home-hero-photo {
+      height: min(46vh, 440px);
+    }
+
     .board {
       grid-template-columns: repeat(2, 1fr);
       padding-inline: var(--gutter);
@@ -491,6 +570,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .btn,
+  .choice,
+  .question > summary::after,
   .index-row,
   .breaker,
   .lever::before,

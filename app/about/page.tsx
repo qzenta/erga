@@ -23,7 +23,7 @@ export default function AboutPage() {
           <p className="text-navy/80 leading-relaxed text-16 text-center">
             Erga is an electrical services company in Alberton. We inspect on
             site, quote before we start, and arrange compliance certificates
-            through a registered person.
+            through a qualified, registered person.
           </p>
         </div>
       </section>

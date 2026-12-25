@@ -85,7 +85,7 @@ export default function Navbar() {
             {SITE.email}
           </TrackedLink>
           <Link
-            href="/electrical#booking"
+            href="/book"
             className="btn btn-navy !min-h-[46px] !px-5 !text-[16px]"
           >
             Book a callout
@@ -135,7 +135,7 @@ export default function Navbar() {
             ))}
             <li className="px-[var(--gutter)] py-5">
               <Link
-                href="/electrical#booking"
+                href="/book"
                 className="btn btn-navy w-full"
                 onClick={() => setOpenAt(null)}
               >

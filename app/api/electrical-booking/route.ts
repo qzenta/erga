@@ -1,5 +1,7 @@
+import { randomInt } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail, ERGA_EMAIL } from "@/lib/brevo";
+import { CALLOUT_FEE, CERTIFICATE_REASONS, JOBS, PROPERTY_KINDS, ROLES, TIMINGS, isJob } from "@/lib/electrical";
 
 // ── Rate limiting ──────────────────────────────────────────────────────────────
 const rateMap = new Map<string, { count: number; windowStart: number }>();
@@ -26,6 +28,15 @@ function esc(str: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#x27;");
+}
+
+/* Short code the customer can quote, such as E261226-7KQ4. It has no letters or
+   digits that look alike, and it is a label only: it opens nothing. */
+function newReference(): string {
+  const day = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Johannesburg" });
+  const letters = "ACDEFHJKMNPQRTWXY347";
+  const code = Array.from({ length: 4 }, () => letters[randomInt(letters.length)]).join("");
+  return `E${day.replaceAll("-", "").slice(2)}-${code}`;
 }
 
 // ── Route handler ─────────────────────────────────────────────────────────────
@@ -68,7 +79,10 @@ export async function POST(req: NextRequest) {
   const email = String(body.email ?? "").trim();
   const address = String(body.address ?? "").trim();
   const issue = String(body.issue ?? "").trim();
-  const preferredTime = String(body.preferred_time ?? "").trim();
+  const reason = String(body.reason ?? "");
+  const propertyKind = String(body.property_kind ?? "");
+  const role = String(body.role ?? "");
+  const preferredTime = String(body.preferred_time ?? "");
   const consent = body.consent === true;
 
   // Length caps — reject overlong input before forwarding to n8n
@@ -78,15 +92,26 @@ export async function POST(req: NextRequest) {
     email: { value: email, max: 254 },
     address: { value: address, max: 200 },
     issue: { value: issue, max: 2000 },
-    preferred_time: { value: preferredTime, max: 40 },
   };
   for (const { value, max } of Object.values(caps)) {
     if (value.length > max) {
-      return NextResponse.json({ error: "Please shorten your answer — one or more fields are too long." }, { status: 400 });
+      return NextResponse.json({ error: "One of your answers is too long. Please shorten it." }, { status: 400 });
     }
   }
 
-  if (!name || !phone || !address || !issue || !preferredTime) {
+  // Fixed choices must be ones the form offers.
+  const job = body.job;
+  if (
+    !isJob(job) ||
+    !PROPERTY_KINDS.includes(propertyKind) ||
+    !ROLES.includes(role) ||
+    !TIMINGS.includes(preferredTime) ||
+    (job === "certificate" && !CERTIFICATE_REASONS.includes(reason))
+  ) {
+    return NextResponse.json({ error: "Please answer every question." }, { status: 400 });
+  }
+
+  if (!name || !phone || !address || (!issue && job !== "certificate")) {
     return NextResponse.json({ error: "Please fill in all required fields." }, { status: 400 });
   }
 
@@ -102,7 +127,13 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const reference = newReference();
   const payload = {
+    reference,
+    job: JOBS[job].label,
+    certificate_reason: job === "certificate" ? reason : "",
+    property_kind: propertyKind,
+    role,
     name,
     phone,
     email,
@@ -143,12 +174,16 @@ export async function POST(req: NextRequest) {
         <tr>
           <td style="padding:0 28px;">
             <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #e2e8f0;border-radius:6px;overflow:hidden;">
+              ${row("Reference", esc(payload.reference))}
+              ${row("Job", esc(payload.job))}
+              ${payload.certificate_reason ? row("Certificate for", esc(payload.certificate_reason)) : ""}
               ${row("Name", esc(payload.name))}
               ${row("Phone", esc(payload.phone))}
-              ${row("Address / Suburb", esc(payload.address))}
-              ${row("Preferred Time", esc(payload.preferred_time))}
+              ${row("Suburb", esc(payload.address))}
+              ${row("When", esc(payload.preferred_time))}
+              ${row("Property", esc(`${payload.property_kind}. ${payload.role}`))}
               ${row("Email", payload.email ? `<a href="mailto:${esc(payload.email)}" style="color:#1B2A4A;text-decoration:none;">${esc(payload.email)}</a>` : "not provided")}
-              ${row("Issue", esc(payload.issue).replace(/\n/g, "<br>"))}
+              ${row("Details", payload.issue ? esc(payload.issue).replace(/\n/g, "<br>") : "none given")}
               ${row("Consent Timestamp", esc(payload.consent_timestamp))}
               ${row("Consent IP", esc(payload.consent_ip))}
             </table>
@@ -156,7 +191,7 @@ export async function POST(req: NextRequest) {
         </tr>
         <tr>
           <td style="padding:14px 28px;background:#f8fafc;border-top:1px solid #e2e8f0;">
-            <p style="margin:0;font-size:11px;color:#94a3b8;">R450 callout fee applies only if the customer declines the quote. · erga.co.za</p>
+            <p style="margin:0;font-size:11px;color:#94a3b8;">${CALLOUT_FEE} callout fee applies only if the customer declines the quote. · erga.co.za</p>
           </td>
         </tr>
       </table>
@@ -169,13 +204,13 @@ export async function POST(req: NextRequest) {
     await sendEmail({
       to: { email: ERGA_EMAIL },
       replyTo: payload.email ? { email: payload.email } : undefined,
-      subject: `New callout booking: ${payload.name} (${payload.preferred_time})`,
+      subject: `${job === "emergency" ? "EMERGENCY: " : ""}New callout booking ${reference}, ${address} (${preferredTime})`,
       html: notificationHtml,
     });
   } catch (err) {
     console.error("[electrical-booking/route] Brevo error:", err);
     return NextResponse.json(
-      { error: "Failed to submit your booking. Please try again, or WhatsApp or email us directly." },
+      { error: "Your booking did not go through." },
       { status: 500 },
     );
   }
@@ -199,5 +234,5 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, reference });
 }

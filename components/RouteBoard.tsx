@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { bookHref } from "@/lib/electrical";
 import { OWNER_SERVICES_OPEN } from "@/lib/site";
 
 const routes = [
-  { title: "Something is wrong", body: "Tripping, dead plugs, flickering lights", cta: "Book a visit", href: "/electrical#booking" },
-  { title: "I need a certificate", body: "For a sale, a transfer or insurance", cta: "See how it works", href: "/#certificates" },
-  { title: "I am planning work", body: "Rewiring, a new board, lights or plugs", cta: "See what we do", href: "/electrical#services" },
+  { title: "Something is wrong", body: "Tripping, dead plugs, flickering lights", cta: "Book a visit", href: bookHref("fault") },
+  { title: "I need a certificate", body: "For a sale, a transfer or insurance", cta: "See how it works", href: "/electrical/coc" },
+  { title: "I am planning work", body: "Rewiring, a new board, lights or plugs", cta: "See what we do", href: "/electrical" },
   OWNER_SERVICES_OPEN
     ? { title: "It is about property", body: "For owners and tenants", cta: "Get to the right place", href: "/services" }
     : { title: "I rent through Erga", body: "Repairs, leases and tenant documents", cta: "Go to tenant help", href: "/services" },

@@ -25,7 +25,8 @@ Never push to `master`, and never merge, without Daniel's yes.
 ## Rules for the content
 
 - No claim without proof on file: no registration, certificate, membership, rating, year of experience or figure that has not been confirmed.
-- Certificates of Compliance: "we arrange it, a registered person signs and issues it". Never say that Erga or Amos is registered.
+- Certificates of Compliance: Erga arranges it, and "a qualified, registered person" inspects, tests and issues it. Use those words everywhere. Never say that Erga or its electrician issues certificates or is registered.
+- Do not name the electrician, and do not use "he" or "she" for the electrician.
 - Owner services (letting, rental management, rent collection) are switched off in `lib/site.ts` until a Fidelity Fund Certificate exists.
 - Photos are Erga's own work. No stock photos and no generated people.
 - The phone number is not displayed. The WhatsApp link stays, and info@erga.co.za is shown.
@@ -43,7 +44,9 @@ Never push to `master`, and never merge, without Daniel's yes.
 ## Where things are
 
 - `lib/site.ts`: company details, WhatsApp link, owner services switch
+- `lib/electrical.ts`: electrical services, their pages, the booking choices and the callout fee
 - `lib/faqs.ts`: questions and answers
+- `components/BookingForm.tsx`: the four-step booking at `/book`; `/book?type=emergency` opens on the second step
 - `lib/consent.ts` and `components/AnalyticsConsent.tsx`: Google Analytics and Clarity load only after Accept
 - `lib/brevo.ts`: sends mail through Brevo
 - `app/api/contact` and `app/api/electrical-booking`: the two forms
