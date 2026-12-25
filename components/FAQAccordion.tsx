@@ -2,38 +2,10 @@
 
 import { useState } from "react";
 
-const faqs = [
-  {
-    q: "What areas does Erga Properties operate in?",
-    a: "We are based in Alberton and work across Gauteng. Tell us where your property is and we will confirm whether we can help.",
-  },
-  {
-    q: "How do I apply to rent a property?",
-    a: "Send us a message through the contact page and choose Tenant Enquiry. We respond within 1 business day. Please do not send identity or bank documents by email.",
-  },
-  {
-    q: "What does a managing agent do?",
-    a: "A managing agent handles all aspects of property management on behalf of the owner — including tenant sourcing, lease administration, invoicing, collections, maintenance coordination, and monthly reporting.",
-  },
-  {
-    q: "How much do you charge for managing agent services?",
-    a: "The management fee is 10% of the gross monthly rental collected. Contact us for a written proposal.",
-  },
-  {
-    q: "What is required to sign a lease?",
-    a: "You will need proof of identity, income and current address, and a credit check is done with your consent. We tell you how to hand documents over safely. Please do not email them.",
-  },
-  {
-    q: "How are maintenance issues handled?",
-    a: "Tenants report maintenance issues directly to our office. We coordinate with our approved contractors and keep both tenant and owner informed throughout.",
-  },
-  {
-    q: "Is Erga Properties registered?",
-    a: "Yes. Erga Concepts (Pty) Ltd is registered with the Companies and Intellectual Property Commission (CIPC), incorporated in 2015.",
-  },
-];
+type Faq = { q: string; a: string };
 
-export default function FAQAccordion() {
+
+export default function FAQAccordion({ faqs }: { faqs: Faq[] }) {
   const [open, setOpen] = useState<number | null>(null);
 
   return (

@@ -38,8 +38,6 @@ export const metadata: Metadata = {
     "emergency electrician Alberton",
     "Erga Electrical Services",
     "electrical services Gauteng",
-    "property management Alberton",
-    "managing agent Gauteng",
   ],
   icons: {
     icon: [

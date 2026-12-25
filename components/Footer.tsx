@@ -2,12 +2,12 @@ import Link from "next/link";
 import ErgoLogo from "@/components/ui/ErgoLogo";
 import TrackedLink from "@/components/TrackedLink";
 import { CookieChoicesButton } from "@/components/AnalyticsConsent";
-import { SITE, whatsappLink, mailLink } from "@/lib/site";
+import { OWNER_SERVICES_OPEN, SITE, whatsappLink, mailLink } from "@/lib/site";
 
 const navLinks = [
   { href: "/electrical", label: "Electrical Services" },
   { href: "/", label: "Home" },
-  { href: "/services", label: "Property Management" },
+  { href: "/services", label: OWNER_SERVICES_OPEN ? "Property Management" : "For Tenants" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];
@@ -16,7 +16,9 @@ const serviceLinks = [
   { href: "/electrical#booking", label: "Book a Callout" },
   { href: "/electrical#services", label: "CoC Certificates" },
   { href: "/electrical#services", label: "Emergency Callouts" },
-  { href: "/services#property-management", label: "Managing Agent" },
+  ...(OWNER_SERVICES_OPEN
+    ? [{ href: "/services#property-management", label: "Managing Agent" }]
+    : []),
   { href: "/contact", label: "Get a Quote" },
 ];
 
@@ -50,8 +52,9 @@ export default function Footer() {
             Alberton, Gauteng
           </p>
           <p className="text-white/40 text-[11px] leading-relaxed">
-            Electrical services and property<br />
-            management across Gauteng.
+            {OWNER_SERVICES_OPEN
+              ? "Electrical services and property management across Gauteng."
+              : "Electrical services across Gauteng."}
           </p>
           {/* Socials — hidden until real profile URLs exist (was linking to "#") */}
           {/* <div className="flex items-center gap-3 mt-1">

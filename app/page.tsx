@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { whatsappLink, mailLink } from "@/lib/site";
+import { OWNER_SERVICES_OPEN, whatsappLink, mailLink } from "@/lib/site";
 import TrustStrip from "@/components/TrustStrip";
 import CircuitTrace from "@/components/CircuitTrace";
 import TrackedLink from "@/components/TrackedLink";
@@ -233,21 +233,36 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      {/* 6 — Property management (secondary, compact, no photo) */}
+      {/* 6 — Property (secondary, compact, no photo) */}
       <Section tone="navy">
         <Container>
           <div className="max-w-3xl">
             <Reveal>
-              <Eyebrow>Property management</Eyebrow>
-              <h2 className="font-display text-[clamp(26px,3.4vw,40px)] mb-4">Looking after rentals too</h2>
-              <p className="text-white/70 leading-relaxed max-w-[62ch] mb-8">
-                End-to-end management of your rental portfolio — tenant placement, collections,
-                maintenance, and monthly reporting — from the same team that keeps your property
-                electrically safe.
-              </p>
-              <Button href="/services" variant="outline-light">
-                View property management
-              </Button>
+              {OWNER_SERVICES_OPEN ? (
+                <>
+                  <Eyebrow>Property management</Eyebrow>
+                  <h2 className="font-display text-[clamp(26px,3.4vw,40px)] mb-4">Looking after rentals too</h2>
+                  <p className="text-white/70 leading-relaxed max-w-[62ch] mb-8">
+                    End-to-end management of your rental portfolio — tenant placement, collections,
+                    maintenance, and monthly reporting — from the same team that keeps your property
+                    electrically safe.
+                  </p>
+                  <Button href="/services" variant="outline-light">
+                    View property management
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Eyebrow>For tenants</Eyebrow>
+                  <h2 className="font-display text-[clamp(26px,3.4vw,40px)] mb-4">Renting through Erga?</h2>
+                  <p className="text-white/70 leading-relaxed max-w-[62ch] mb-8">
+                    Report a repair, ask about your lease, or find the tenant checklists and rules.
+                  </p>
+                  <Button href="/services" variant="outline-light">
+                    Go to tenant help
+                  </Button>
+                </>
+              )}
             </Reveal>
           </div>
         </Container>

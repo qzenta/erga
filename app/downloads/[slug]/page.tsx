@@ -1,3 +1,4 @@
+import { OWNER_SERVICES_OPEN, OWNER_SERVICE_GUIDES } from "@/lib/site";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -391,9 +392,14 @@ const DOCS: Document[] = [
 
 /* ─── Metadata ──────────────────────────────────────────────────────────── */
 
+/* Guides about letting and management are left out while those services are off. */
+const AVAILABLE_DOCS = OWNER_SERVICES_OPEN
+  ? DOCS
+  : DOCS.filter((d) => !OWNER_SERVICE_GUIDES.includes(d.slug));
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const doc = DOCS.find((d) => d.slug === slug);
+  const doc = AVAILABLE_DOCS.find((d) => d.slug === slug);
   if (!doc) return { title: "Document Not Found" };
   return {
     title: { absolute: `${doc.title} | Erga Properties` },
@@ -402,14 +408,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export function generateStaticParams() {
-  return DOCS.map((d) => ({ slug: d.slug }));
+  return AVAILABLE_DOCS.map((d) => ({ slug: d.slug }));
 }
 
 /* ─── Page ──────────────────────────────────────────────────────────────── */
 
 export default async function DownloadPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const doc = DOCS.find((d) => d.slug === slug);
+  const doc = AVAILABLE_DOCS.find((d) => d.slug === slug);
   if (!doc) notFound();
 
   return (
