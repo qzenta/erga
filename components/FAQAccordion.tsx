@@ -5,11 +5,11 @@ import { useState } from "react";
 const faqs = [
   {
     q: "What areas does Erga Properties operate in?",
-    a: "We currently manage properties in Kempton Park and the greater Johannesburg area, with plans to expand across Gauteng.",
+    a: "We are based in Alberton and work across Gauteng. Tell us where your property is and we will confirm whether we can help.",
   },
   {
     q: "How do I apply to rent a property?",
-    a: "Complete the tenant enquiry form on our Listings page or contact us directly at info@erga.co.za. We will respond within 1 business day.",
+    a: "Send us a message through the contact page and choose Tenant Enquiry. We respond within 1 business day. Please do not send identity or bank documents by email.",
   },
   {
     q: "What does a managing agent do?",
@@ -17,11 +17,11 @@ const faqs = [
   },
   {
     q: "How much do you charge for managing agent services?",
-    a: "Our fees are competitive and tailored to the size and type of portfolio. Contact us for a personalised proposal.",
+    a: "The management fee is 10% of the gross monthly rental collected. Contact us for a written proposal.",
   },
   {
     q: "What is required to sign a lease?",
-    a: "Tenants are required to provide a valid ID, proof of income (3 months payslips or bank statements), and proof of current address. A credit check will be conducted.",
+    a: "You will need proof of identity, income and current address, and a credit check is done with your consent. We tell you how to hand documents over safely. Please do not email them.",
   },
   {
     q: "How are maintenance issues handled?",
@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: "Is Erga Properties registered?",
-    a: "Yes. Erga Concepts (Pty) Ltd is registered with the Companies and Intellectual Property Commission (CIPC) and has been in good standing since 2015.",
+    a: "Yes. Erga Concepts (Pty) Ltd is registered with the Companies and Intellectual Property Commission (CIPC), incorporated in 2015.",
   },
 ];
 

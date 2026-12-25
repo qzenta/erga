@@ -1,17 +1,8 @@
 import Link from "next/link";
-import Image from "next/image";
 import ErgoLogo from "@/components/ui/ErgoLogo";
 import TrackedLink from "@/components/TrackedLink";
+import { CookieChoicesButton } from "@/components/AnalyticsConsent";
 import { SITE, whatsappLink, mailLink } from "@/lib/site";
-
-/* ─── Confirmed partners — prominent placement, they're special ──────────
-   Sikatrix intentionally left out pending Daniel's confirmation (2 Jul
-   2026) — re-add once he signs off. Real logo asset for HeroPlumbers only;
-   Erga Electrical Services is an internal link, shown as a wordmark.      */
-const footerPartners: { name: string; src?: string; href: string }[] = [
-  { name: "HeroPlumbers", src: "/heroplumbers_logo.png", href: "https://www.heroplumbers.co.za" },
-  { name: "Erga Electrical Services", href: "/electrical" },
-];
 
 const navLinks = [
   { href: "/electrical", label: "Electrical Services" },
@@ -31,7 +22,7 @@ const serviceLinks = [
 
 const resourceLinks = [
   { href: "/electrical#callout-faq", label: "Electrical FAQ" },
-  { href: "/resources", label: "Blog & Guides" },
+  { href: "/resources", label: "Guides" },
   { href: "/tools", label: "Tools & Downloads" },
   { href: "/faqs", label: "FAQs" },
 ];
@@ -47,47 +38,6 @@ export default function Footer() {
     <footer className="mt-auto bg-navy text-white">
       <div className="h-0.5 bg-gold" />
 
-      {/* Our Partners — prominent, distinct band (Sikatrix pending confirmation) */}
-      <div className="border-b border-white/10 bg-white/[0.04]">
-        <div className="mx-auto max-w-6xl px-6 py-8">
-          <p className="text-center text-[11px] tracking-[0.2em] uppercase text-gold-light font-semibold mb-5">
-            Our Partners
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-5">
-            {footerPartners.map((p) => {
-              const external = p.href.startsWith("http");
-              return (
-                <a
-                  key={p.name}
-                  href={p.href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  aria-label={p.name}
-                  className="group flex items-center justify-center bg-white border border-white/10 hover:border-gold transition-colors"
-                  style={{ width: 210, height: 92, padding: "14px 24px" }}
-                >
-                  {p.src ? (
-                    <div className="relative w-full h-full">
-                      <Image
-                        src={p.src}
-                        alt={p.name}
-                        fill
-                        className="object-contain group-hover:opacity-75 transition-opacity"
-                        sizes="180px"
-                      />
-                    </div>
-                  ) : (
-                    <span className="text-center text-navy text-[14px] font-bold leading-snug group-hover:text-gold transition-colors">
-                      {p.name}
-                    </span>
-                  )}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
       {/* 4-column grid */}
       <div className="mx-auto max-w-6xl px-6 py-12 grid gap-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 items-start">
 
@@ -100,8 +50,8 @@ export default function Footer() {
             Alberton, Gauteng
           </p>
           <p className="text-white/40 text-[11px] leading-relaxed">
-            Trusted property management and<br />
-            electrical services across Gauteng.
+            Electrical services and property<br />
+            management across Gauteng.
           </p>
           {/* Socials — hidden until real profile URLs exist (was linking to "#") */}
           {/* <div className="flex items-center gap-3 mt-1">
@@ -185,10 +135,8 @@ export default function Footer() {
             Chat on WhatsApp
           </TrackedLink>
           <address className="not-italic text-white/55 text-[12px] leading-relaxed">
-            37 Kamferbos Street<br />
-            Brackendowns, Alberton<br />
-            1448, Gauteng<br />
-            South Africa
+            Alberton, Gauteng<br />
+            By appointment
           </address>
           <div className="text-[12px] text-white/50">
             <span className="block text-white/65 text-[11px] uppercase tracking-widest mb-1">Office Hours</span>
@@ -216,6 +164,7 @@ export default function Footer() {
                 {link.label}
               </Link>
             ))}
+            <CookieChoicesButton className="hover:text-white/70 transition-colors" />
           </nav>
 
           <p className="text-center md:text-right text-white/30">

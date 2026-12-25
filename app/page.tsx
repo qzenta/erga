@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     absolute: "Electrician Alberton | Erga Electrical Services Gauteng",
   },
   description:
-    "Erga Electrical Services — Alberton's trusted electrician. Licensed inspection, transparent quoting, no surprises. Book online in minutes. Serving Alberton for over a decade.",
+    "Electrician in Alberton, serving Gauteng. On-site inspection and a clear quote before any work starts. Book a callout online in minutes.",
 };
 
 /* ─── Data ─────────────────────────────────────────────────────────────── */
@@ -101,7 +101,7 @@ export default function HomePage() {
                 className="text-white/70 mb-8 leading-relaxed max-w-[62ch]"
                 style={{ fontSize: "clamp(15px, 1.4vw, 17px)" }}
               >
-                Licensed inspection, transparent quoting, no surprises.
+                On-site inspection, a clear quote, no surprises.
               </p>
 
               <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -262,7 +262,7 @@ export default function HomePage() {
                 Ready when you are
               </Eyebrow>
               <h2 className="font-display text-[clamp(26px,3.4vw,40px)] mb-4">
-                Get a licensed electrician out today
+                Book an electrician for your home or business
               </h2>
               <p className="text-navy/60 text-[15px] mb-8 max-w-[62ch] mx-auto">
                 Transparent quoting, no surprises. Book online and we&apos;ll be in touch to confirm a time.

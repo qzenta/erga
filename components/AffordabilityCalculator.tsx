@@ -76,7 +76,7 @@ function ResultCard({ label, value, highlight }: { label: string; value: string;
 export default function AffordabilityCalculator() {
   const [incomeStr, setIncomeStr] = useState("50 000");
   const [expensesStr, setExpensesStr] = useState("15 000");
-  const [rate, setRate] = useState(11.25);
+  const [rate, setRate] = useState(10.75);
   const [term, setTerm] = useState(20);
 
   function handleRand(setter: (s: string) => void) {

@@ -2,7 +2,7 @@
 
 const items = [
   {
-    title: "Licensed Inspection",
+    title: "On-site Inspection",
     desc: "Every job starts with a proper on-site assessment",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

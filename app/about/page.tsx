@@ -5,15 +5,15 @@ import PageBanner from "@/components/PageBanner";
 export const metadata: Metadata = {
   title: { absolute: "About Us | Erga Properties Alberton" },
   description:
-    "Erga Concepts (Pty) Ltd, trading as Erga Properties, is a Johannesburg-based property company registered since 2015. Based in Alberton, serving Gauteng.",
+    "Erga Concepts (Pty) Ltd, trading as Erga Properties, was registered in 2015. Electrical services and property management, based in Alberton.",
 };
 
 export default function AboutPage() {
   return (
     <>
       <PageBanner
-        title="About Erga Properties"
-        subtitle="A Johannesburg-based property company built on financial discipline, integrity, and hands-on property oversight."
+        title="About Erga"
+        subtitle="Electrical work and property management, based in Alberton and serving Gauteng."
         image="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80&auto=format&fit=crop"
         imageAlt="Aerial view of Johannesburg skyline"
         breadcrumbs={[{ label: "About Us" }]}
@@ -23,9 +23,9 @@ export default function AboutPage() {
       <section className="bg-cream border-b border-line">
         <div className="mx-auto max-w-3xl px-6 py-10">
           <p className="text-navy/80 leading-relaxed text-16 text-center">
-            Erga is property management first — and Alberton&apos;s trusted
-            electrician too: licensed inspection, transparent quoting, no
-            surprises, for owners and tenants across Gauteng.
+            Erga is an electrical services company in Alberton. We inspect on
+            site, quote before we start, and also look after rental property
+            for owners and tenants in Gauteng.
           </p>
         </div>
       </section>
@@ -43,7 +43,7 @@ export default function AboutPage() {
               Erga Concepts (Pty) Ltd was incorporated in 2015 and trades as Erga Properties. Based in Alberton, Johannesburg, we serve property owners and tenants across Gauteng.
             </p>
             <p className="text-navy/65 leading-relaxed mb-5">
-              Our approach is grounded in financial discipline, professional conduct, and transparent communication. We combine hands-on property oversight with rigorous financial administration — backed by our partnership with Sikatrix Business Accountants.
+              Our approach is grounded in financial discipline, professional conduct, and transparent communication. We combine hands-on property oversight with rigorous financial administration.
             </p>
             <p className="text-navy/65 leading-relaxed mb-8">
               Whether you own a single unit or a large portfolio, Erga delivers reliable, consistent management that protects and grows your property investment.
@@ -134,33 +134,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Associations */}
-      <section className="bg-[#F8F8F6] border-t border-line">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          {/* Text-only — the stock "partnership" photo was removed */}
-          <div className="max-w-2xl">
-            <p className="text-gold text-[12px] tracking-[0.2em] uppercase font-medium mb-3">Partners & associations</p>
-            <h2 className="text-[28px] text-navy font-bold mb-5 leading-tight">
-              Backed by professional expertise
-            </h2>
-            <div className="space-y-4 text-navy/65 leading-relaxed text-[14px]">
-              <p>
-                Erga Properties is associated with{" "}
-                <span className="text-gold font-medium">Sikatrix Business Accountants</span>, ensuring that
-                accounting and tax compliance is embedded in all property management operations.
-              </p>
-              <p>
-                Owners can be confident that the financial administration behind their properties meets professional
-                standards — with SARS-compliant reporting, proper reconciliations, and audit-ready records from day one.
-              </p>
-              <p>
-                Erga also partners with <span className="text-gold font-medium">HeroPlumbers</span> for
-                reliable, cost-effective plumbing maintenance across all managed properties.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

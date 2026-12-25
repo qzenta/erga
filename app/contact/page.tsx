@@ -42,7 +42,7 @@ export default function ContactPage() {
                   Book an electrical callout
                 </h3>
                 <p className="text-navy/60 text-[14px] leading-relaxed mt-2">
-                  Licensed inspection, transparent quoting. Book online in
+                  On-site inspection and a clear quote. Book online in
                   minutes.
                 </p>
               </div>
@@ -126,13 +126,11 @@ export default function ContactPage() {
 
               <div>
                 <h3 className="text-sm tracking-widest uppercase text-gold mb-2">
-                  Address
+                  Where we are
                 </h3>
                 <address className="not-italic text-navy/90 leading-relaxed">
-                  37 Kamferbos Street<br />
-                  Brackendowns<br />
-                  Alberton, 1448<br />
-                  Gauteng, South Africa
+                  Alberton, Gauteng<br />
+                  By appointment
                 </address>
               </div>
 
@@ -148,24 +146,6 @@ export default function ContactPage() {
             </aside>
           </div>
 
-          {/* Google Maps */}
-          <div className="mt-16">
-            <div className="border border-gold/40 overflow-hidden">
-              <iframe
-                src="https://maps.google.com/maps?q=37+Kamferbos+Street%2C+Brackendowns%2C+Alberton%2C+1448%2C+South+Africa&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="350"
-                style={{ border: 0, display: "block" }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Erga Properties office location"
-              />
-            </div>
-            <p className="text-xs text-navy/50 text-center mt-3 italic">
-              37 Kamferbos Street, Brackendowns, Alberton — by appointment
-            </p>
-          </div>
         </Container>
       </Section>
     </>

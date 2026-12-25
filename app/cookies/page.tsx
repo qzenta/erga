@@ -15,7 +15,7 @@ export default function CookiesPage() {
       <section className="bg-white">
         <div className="mx-auto max-w-3xl px-6 py-20">
           <p className="text-sm text-navy/60 tracking-wide uppercase text-center mb-12">
-            Last updated: 10 November 2026
+            Last updated: 26 December 2026
           </p>
 
           <div className="space-y-8 text-navy/90 leading-relaxed">
@@ -31,33 +31,32 @@ export default function CookiesPage() {
               number of <strong>functional cookies</strong> necessary for
               basic site operation &mdash; for example, to maintain the state
               of the navigation menu or to support secure page delivery via
-              our hosting platform. We also use analytics cookies and
-              identifiers from Google Analytics 4 and Microsoft Clarity to
-              understand how the site is used (see Third-Party Services
-              below).
+              our hosting platform. If you accept, we also use analytics
+              cookies and identifiers from Google Analytics 4 and Microsoft
+              Clarity to understand how the site is used. They are not loaded
+              before you accept or if you decline. Your choice is kept in your
+              own browser.
             </Block>
 
             <Block title="What We Do Not Do">
               <ul className="list-disc pl-6 space-y-1">
                 <li>We do not use third-party advertising cookies</li>
-                <li>We do not use cookies to profile visitors</li>
                 <li>We do not sell cookie-derived information to anyone</li>
               </ul>
             </Block>
 
             <Block title="Managing Cookies">
-              You can control or delete cookies through your browser settings
-              at any time. Blocking analytics cookies will not impair your
-              use of the site.
+              You can change your mind at any time with the Cookie choices
+              button at the bottom of every page, or delete cookies in your
+              browser settings. Declining does not affect your use of the site.
             </Block>
 
             <Block title="Third-Party Services">
               We use the following third-party services on this website:
               <ul className="list-disc pl-6 mt-3 space-y-1">
-                <li>Google Analytics 4 — analytics</li>
-                <li>Microsoft Clarity — session recordings and heatmaps</li>
+                <li>Google Analytics 4: analytics, only if you accept</li>
+                <li>Microsoft Clarity: session recordings and heatmaps, only if you accept</li>
                 <li>Brevo — sending enquiry and booking emails</li>
-                <li>Google Maps — map display on the contact page</li>
                 <li>WhatsApp (wa.me) — chat links</li>
               </ul>
               Questions about privacy can be sent to{" "}
