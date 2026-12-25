@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import PageBanner from "@/components/PageBanner";
 import FAQAccordion from "@/components/FAQAccordion";
+import { faqs } from "@/lib/faqs";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: { absolute: "FAQs | Erga Properties" },
+  title: { absolute: "Questions and Answers | Erga" },
   description:
-    "Frequently asked questions about Erga Properties — managing agent services, tenant applications, lease requirements, and more.",
+    "Answers about booking an electrician, callout fees, compliance certificates and help for tenants.",
 };
 
 export default function FAQsPage() {
@@ -14,14 +15,14 @@ export default function FAQsPage() {
     <>
       <PageBanner
         title="Frequently Asked Questions"
-        subtitle="Answers about managing agent services, tenant applications, lease requirements, and more."
+        subtitle="Booking, callout fees, certificates and help for tenants."
         image="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1600&q=80&auto=format&fit=crop"
         imageAlt="Modern interior property space"
         breadcrumbs={[{ label: "FAQs" }]}
       />
       <section className="bg-white">
         <div className="mx-auto max-w-3xl px-6 py-20">
-          <FAQAccordion />
+          <FAQAccordion faqs={faqs} />
 
           <div className="mt-14 text-center">
             <p className="text-navy/70 mb-4">

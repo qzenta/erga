@@ -5,11 +5,12 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import ErgoLogo from "@/components/ui/ErgoLogo";
 import TrackedLink from "@/components/TrackedLink";
-import { SITE, mailLink } from "@/lib/site";
+import { OWNER_SERVICES_OPEN, SITE, mailLink } from "@/lib/site";
 
 /* ─── Nav data — trades-first ordering per CC brief ──────────────────────
    Home | Electrical | Property Management | Contact
-   "Property Management" points at /services — the standalone
+   The third item points at /services and reads "For Tenants" while owner
+   services are switched off in lib/site.ts. The standalone
    /property-management page was retired and 301-redirected there once its
    content was folded into /services as a section (see next.config.ts).
    Other routes (listings, tools, resources, etc.) remain live but are no
@@ -17,7 +18,7 @@ import { SITE, mailLink } from "@/lib/site";
 const NAV = [
   { label: "Home", href: "/" },
   { label: "Electrical", href: "/electrical" },
-  { label: "Property Management", href: "/services" },
+  { label: OWNER_SERVICES_OPEN ? "Property Management" : "For Tenants", href: "/services" },
   { label: "Contact", href: "/contact" },
 ];
 

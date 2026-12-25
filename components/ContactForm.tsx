@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { OWNER_SERVICES_OPEN } from "@/lib/site";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -139,7 +140,7 @@ export default function ContactForm() {
           <option value="General">General</option>
           <option value="Electrical Services">Electrical Services</option>
           <option value="Tenant Enquiry">Tenant Enquiry</option>
-          <option value="Managing Agent">Managing Agent</option>
+          {OWNER_SERVICES_OPEN && <option value="Managing Agent">Managing Agent</option>}
           <option value="Other">Other</option>
         </select>
         <FieldError id="enquiryType-error" message={errors.enquiryType} />

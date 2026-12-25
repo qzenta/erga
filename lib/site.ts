@@ -6,6 +6,16 @@ export const SITE = {
   whatsappNumber: "27650775630",
 } as const;
 
+/* Letting, rental management and rent collection for property owners.
+   Off until Erga Concepts (Pty) Ltd holds a Fidelity Fund Certificate from the
+   Property Practitioners Regulatory Authority. Setting this to true brings back
+   the owner pages, the fee, the owner guide, the owner questions and the menu
+   wording. Before doing that, add the certificate statement to the site. */
+export const OWNER_SERVICES_OPEN: boolean = false;
+
+/* Printable guides that belong to those services. */
+export const OWNER_SERVICE_GUIDES = ["managing-agent-guide", "rental-application-checklist"];
+
 export const whatsappLink = (msg = "Hi Erga, I need an electrician. ") =>
   `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(msg)}`;
 export const mailLink = `mailto:${SITE.email}`;

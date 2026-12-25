@@ -42,8 +42,8 @@ export default function TermsPage() {
               Submissions through our contact form, booking form, or any other
               channel are enquiries only and do not constitute an offer,
               contract, or binding agreement between you and Erga Properties.
-              Any engagement with Erga Properties as a tenant, landlord, or
-              managing-agent client is governed by a separate written agreement.
+              Any engagement with Erga Properties as a tenant or
+              client is governed by a separate written agreement.
             </Block>
 
             <Block title="5. Accuracy of Content">

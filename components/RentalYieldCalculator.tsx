@@ -135,7 +135,7 @@ export default function RentalYieldCalculator() {
           <Field
             label="Management Fee / Month"
             prefix="R"
-            hint="Erga charges 10% of rent"
+            hint="What your agent charges, if you use one"
             value={mgmtStr}
             onChange={handleRand(setMgmtStr)}
           />
@@ -184,7 +184,7 @@ export default function RentalYieldCalculator() {
         )}
 
         <p className="text-xs text-navy/50 leading-relaxed border-l-2 border-gold/40 pl-4 italic mt-8">
-          Net yield excludes bond repayments, maintenance reserves, and insurance. Erga&apos;s 10% management fee is pre-filled as a guide. Results are indicative only.
+          Net yield excludes bond repayments, maintenance reserves, and insurance. A 10% management fee is pre-filled as an example. Results are indicative only.
         </p>
       </div>
     </section>

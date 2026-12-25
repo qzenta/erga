@@ -51,8 +51,7 @@ export default function PrivacyPage() {
             <Block title="How We Use Your Information">
               We use the information you submit solely to respond to your
               enquiry or callout booking and, where relevant, to provide
-              further information about our electrical and property management
-              services. We do not use your information
+              further information about our services. We do not use your information
               for automated decision-making or profiling.
             </Block>
 

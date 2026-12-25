@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { OWNER_SERVICES_OPEN, OWNER_SERVICE_GUIDES } from "./lib/site";
 
 const nextConfig: NextConfig = {
   images: {
@@ -21,6 +22,14 @@ const nextConfig: NextConfig = {
         destination: "/services",
         permanent: true,
       },
+      /* Temporary, so the guides can come back at the same address. */
+      ...(OWNER_SERVICES_OPEN
+        ? []
+        : OWNER_SERVICE_GUIDES.map((slug) => ({
+            source: `/downloads/${slug}`,
+            destination: "/services",
+            permanent: false,
+          }))),
     ];
   },
   async headers() {

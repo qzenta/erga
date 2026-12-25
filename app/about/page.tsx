@@ -5,7 +5,7 @@ import PageBanner from "@/components/PageBanner";
 export const metadata: Metadata = {
   title: { absolute: "About Us | Erga Properties Alberton" },
   description:
-    "Erga Concepts (Pty) Ltd, trading as Erga Properties, was registered in 2015. Electrical services and property management, based in Alberton.",
+    "Erga Concepts (Pty) Ltd, trading as Erga Properties, was registered in 2015. Electrical services for homes and businesses, based in Alberton.",
 };
 
 export default function AboutPage() {
@@ -13,7 +13,7 @@ export default function AboutPage() {
     <>
       <PageBanner
         title="About Erga"
-        subtitle="Electrical work and property management, based in Alberton and serving Gauteng."
+        subtitle="Electrical work for homes and businesses, based in Alberton and serving Gauteng."
         image="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80&auto=format&fit=crop"
         imageAlt="Aerial view of Johannesburg skyline"
         breadcrumbs={[{ label: "About Us" }]}
@@ -24,8 +24,8 @@ export default function AboutPage() {
         <div className="mx-auto max-w-3xl px-6 py-10">
           <p className="text-navy/80 leading-relaxed text-16 text-center">
             Erga is an electrical services company in Alberton. We inspect on
-            site, quote before we start, and also look after rental property
-            for owners and tenants in Gauteng.
+            site, quote before we start, and arrange compliance certificates
+            through a registered person.
           </p>
         </div>
       </section>
@@ -40,13 +40,10 @@ export default function AboutPage() {
             </h2>
             <div className="w-10 h-0.5 bg-gold mb-6" />
             <p className="text-navy/70 leading-relaxed mb-5">
-              Erga Concepts (Pty) Ltd was incorporated in 2015 and trades as Erga Properties. Based in Alberton, Johannesburg, we serve property owners and tenants across Gauteng.
-            </p>
-            <p className="text-navy/65 leading-relaxed mb-5">
-              Our approach is grounded in financial discipline, professional conduct, and transparent communication. We combine hands-on property oversight with rigorous financial administration.
+              Erga Concepts (Pty) Ltd was incorporated in 2015 and trades as Erga Properties. Based in Alberton, we work for homes and businesses across Gauteng.
             </p>
             <p className="text-navy/65 leading-relaxed mb-8">
-              Whether you own a single unit or a large portfolio, Erga delivers reliable, consistent management that protects and grows your property investment.
+              We keep it simple: look at the job first, put the price in writing, and start only when you say yes.
             </p>
             <Link
               href="/contact"
@@ -107,17 +104,17 @@ export default function AboutPage() {
               {
                 icon: <AccountabilityIcon />,
                 title: "Accountability",
-                body: "We take ownership of every property we manage. Clients receive accurate records, timely payments, and honest reporting — always.",
+                body: "You hear what was found, what needs doing and what it costs, in writing.",
               },
               {
                 icon: <TransparencyIcon />,
                 title: "Transparency",
-                body: "No hidden fees, no surprises. We communicate clearly with both property owners and tenants throughout every engagement.",
+                body: "The callout fee is stated before you book, and no work starts until you accept the quote.",
               },
               {
                 icon: <ExcellenceIcon />,
-                title: "Excellence",
-                body: "We hold ourselves to professional standards in every interaction — from the first enquiry to the annual lease renewal.",
+                title: "Care",
+                body: "Work is tested before it is handed over, and the site is left tidy.",
               },
             ].map((pillar) => (
               <div key={pillar.title} className="border border-line overflow-hidden">
@@ -141,7 +138,7 @@ export default function AboutPage() {
 const timelineEvents = [
   { year: "2015", label: "Erga Concepts (Pty) Ltd incorporated in Alberton, Gauteng." },
   { year: "2016–2025", label: "Strategic holding period — building expertise, partnerships, and infrastructure." },
-  { year: "May 2026", label: "Erga Properties formally active. Website launched, first managed properties onboarded." },
+  { year: "May 2026", label: "Erga Properties formally active. Website launched." },
 ];
 
 function AccountabilityIcon() {

@@ -10,10 +10,10 @@ import Card from "@/components/ui/Card";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Contact Erga | Electrician Alberton and Property Management",
+    absolute: "Contact Erga | Electrician in Alberton",
   },
   description:
-    "Book an electrician in Alberton or enquire about property management. WhatsApp or email Erga and we respond within one business day.",
+    "Book an electrician in Alberton, or get help if you rent through Erga. WhatsApp or email us and we respond within one business day.",
 };
 
 export default function ContactPage() {
@@ -21,7 +21,7 @@ export default function ContactPage() {
     <>
       <PageBanner
         title="Get In Touch"
-        subtitle="Electrical callout, quote or property enquiry: choose the quickest way to reach us."
+        subtitle="Electrical callout, quote or tenant question: choose the quickest way to reach us."
         breadcrumbs={[{ label: "Contact" }]}
       />
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
           {/* Intro */}
           <p className="text-navy/80 max-w-2xl mx-auto text-center mb-12">
             Need an electrician? Book a callout or message us on WhatsApp.
-            Property owner or tenant? Use the form below.
+            Renting through Erga, or something else? Use the form below.
           </p>
 
           {/* Three quickest routes */}
@@ -83,7 +83,7 @@ export default function ContactPage() {
                   Email us
                 </h3>
                 <p className="text-navy/60 text-[14px] leading-relaxed mt-2">
-                  For quotes, property enquiries, and anything else.
+                  For quotes, tenant questions and anything else.
                 </p>
               </div>
               <a

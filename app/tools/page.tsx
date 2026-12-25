@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
+import { OWNER_SERVICES_OPEN, OWNER_SERVICE_GUIDES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Tools & Resources | Erga Properties" },
@@ -40,7 +41,7 @@ const calculators = [
 const forms = [
   {
     label: "Maintenance Request",
-    desc: "Report a repair at your Erga-managed property. Choose Tenant Enquiry on the contact form.",
+    desc: "Report a repair at the property you rent through Erga. Choose Tenant Enquiry on the contact form.",
     href: "/contact",
     cta: "Submit Request",
     external: false,
@@ -63,7 +64,7 @@ const downloads = [
   },
   {
     title: "Tenant Code of Conduct",
-    description: "Expected standards of behaviour and responsibilities for all tenants in Erga-managed properties.",
+    description: "Expected standards of behaviour and responsibilities for everyone who rents through Erga.",
     slug: "tenant-code-of-conduct",
     id: "lease-template",
   },
@@ -93,6 +94,10 @@ const downloads = [
   },
 ];
 
+const availableDownloads = OWNER_SERVICES_OPEN
+  ? downloads
+  : downloads.filter((item) => !OWNER_SERVICE_GUIDES.includes(item.slug));
+
 /* ─── Page ──────────────────────────────────────────────────────────────── */
 
 export default function ToolsPage() {
@@ -102,7 +107,7 @@ export default function ToolsPage() {
         title="Tools & Resources"
         subtitle="Calculators, repair requests and printable guides in one place."
         image="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1600&q=80&auto=format&fit=crop"
-        imageAlt="Documents and property management tools"
+        imageAlt="Calculator and paperwork on a desk"
         breadcrumbs={[{ label: "Tools" }]}
       />
 
@@ -173,10 +178,10 @@ export default function ToolsPage() {
           <SectionHeader
             label="Downloads"
             title="Free templates & guides"
-            sub="Printable documents for tenants, landlords, and property owners."
+            sub="Printable checklists and guides."
           />
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 mt-10">
-            {downloads.map((item) => (
+            {availableDownloads.map((item) => (
               <div
                 key={item.slug}
                 id={item.id}
