@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/* Page gutter container — max-w-6xl with consistent horizontal padding */
+/* Page width, lined up with the header and footer */
 export default function Container({
   className = "",
   children,
@@ -9,7 +9,7 @@ export default function Container({
   children: ReactNode;
 }) {
   return (
-    <div className={`mx-auto max-w-6xl px-6 ${className}`.trim()}>
+    <div className={`wrap ${className}`.trim()}>
       {children}
     </div>
   );

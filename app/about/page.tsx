@@ -14,8 +14,6 @@ export default function AboutPage() {
       <PageBanner
         title="About Erga"
         subtitle="Electrical work for homes and businesses, based in Alberton and serving Gauteng."
-        image="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1600&q=80&auto=format&fit=crop"
-        imageAlt="Aerial view of Johannesburg skyline"
         breadcrumbs={[{ label: "About Us" }]}
       />
 

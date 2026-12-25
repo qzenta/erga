@@ -16,8 +16,6 @@ export default function FAQsPage() {
       <PageBanner
         title="Frequently Asked Questions"
         subtitle="Booking, callout fees, certificates and help for tenants."
-        image="https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1600&q=80&auto=format&fit=crop"
-        imageAlt="Modern interior property space"
         breadcrumbs={[{ label: "FAQs" }]}
       />
       <section className="bg-white">

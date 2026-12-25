@@ -59,7 +59,7 @@ export default function CalculatorHub() {
   return (
     <section className="bg-white">
       {/* Tab bar */}
-      <div className="border-b border-[#E5E7EB] bg-white sticky top-[60px] z-40">
+      <div className="border-b border-[#E5E7EB] bg-white sticky top-[72px] z-40">
         <div className="mx-auto max-w-5xl px-6">
           <div className="flex gap-0 overflow-x-auto">
             {TABS.map((tab) => {

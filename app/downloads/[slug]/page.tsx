@@ -421,7 +421,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ slug:
   return (
     <div className="min-h-screen bg-white">
       {/* Print controls — hidden when printing */}
-      <div className="print:hidden sticky top-[60px] z-30 bg-[#F8F8F6] border-b border-[#E5E7EB] px-6 py-3 flex items-center justify-between gap-4">
+      <div className="print:hidden sticky top-[72px] z-30 bg-[#F8F8F6] border-b border-[#E5E7EB] px-6 py-3 flex items-center justify-between gap-4">
         <Link href="/tools" className="text-[#9A7B2F] text-[13px] hover:underline flex items-center gap-1.5">
           ← Back to Tools
         </Link>

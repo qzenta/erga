@@ -2,14 +2,6 @@ import type { NextConfig } from "next";
 import { OWNER_SERVICES_OPEN, OWNER_SERVICE_GUIDES } from "./lib/site";
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-    ],
-  },
   async redirects() {
     return [
       {

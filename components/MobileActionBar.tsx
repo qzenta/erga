@@ -56,7 +56,7 @@ export default function MobileActionBar() {
             className="flex flex-col items-center justify-center gap-1 min-h-[56px] py-1.5 text-white/90 transition-colors hover:text-white"
           >
             <span className="text-gold-light">{item.icon}</span>
-            <span className="text-[11px] font-semibold tracking-wide uppercase">{item.label}</span>
+            <span className="text-[13px] font-semibold">{item.label}</span>
           </TrackedLink>
         ))}
       </div>
