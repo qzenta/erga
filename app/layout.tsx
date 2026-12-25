@@ -11,15 +11,14 @@ import { SITE } from "@/lib/site";
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -40,12 +39,8 @@ export const metadata: Metadata = {
     "electrical services Gauteng",
   ],
   icons: {
-    icon: [
-      { url: "/erga_favicon.png", sizes: "32x32", type: "image/png" },
-      { url: "/erga_favicon.png", sizes: "16x16", type: "image/png" },
-    ],
-    shortcut: "/erga_favicon.png",
-    apple: "/erga_favicon.png",
+    icon: { url: "/erga_icon_64.png", sizes: "64x64", type: "image/png" },
+    apple: { url: "/erga_icon_180.png", sizes: "180x180", type: "image/png" },
   },
   openGraph: {
     title: "Electrician Alberton | Erga Electrical Services",
@@ -96,8 +91,9 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-white text-navy pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
+        <a href="#main" className="skip-link">Skip to the content</a>
         <Navbar />
-        <main className="flex-1 flex flex-col">{children}</main>
+        <main id="main" tabIndex={-1} className="flex-1 flex flex-col outline-none">{children}</main>
         <Footer />
         <WhatsAppButton />
         <MobileActionBar />

@@ -7,24 +7,17 @@ import ErgoLogo from "@/components/ui/ErgoLogo";
 import TrackedLink from "@/components/TrackedLink";
 import { OWNER_SERVICES_OPEN, SITE, mailLink } from "@/lib/site";
 
-/* ─── Nav data — trades-first ordering per CC brief ──────────────────────
-   Home | Electrical | Property Management | Contact
-   The third item points at /services and reads "For Tenants" while owner
-   services are switched off in lib/site.ts. The standalone
-   /property-management page was retired and 301-redirected there once its
-   content was folded into /services as a section (see next.config.ts).
-   Other routes (listings, tools, resources, etc.) remain live but are no
-   longer surfaced in the top nav.                                        */
+/* Electrical first. The second item reads "For Tenants" while owner services
+   are switched off in lib/site.ts. */
 const NAV = [
-  { label: "Home", href: "/" },
   { label: "Electrical", href: "/electrical" },
-  { label: OWNER_SERVICES_OPEN ? "Property Management" : "For Tenants", href: "/services" },
+  { label: OWNER_SERVICES_OPEN ? "Property" : "For Tenants", href: "/services" },
+  { label: "Resources", href: "/resources" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
-/* Exact match for "/" to avoid every route highlighting HOME */
 function isRouteActive(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/";
   return pathname.startsWith(href);
 }
 
@@ -39,16 +32,19 @@ export default function Navbar() {
   return (
     <header
       className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-line"
-      style={{ height: 60 }}
+      style={{ height: 72 }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") setOpenAt(null);
+      }}
     >
-      <nav className="relative mx-auto max-w-screen-xl h-full px-6 flex items-center justify-between">
+      <nav className="relative wrap h-full flex items-center justify-between">
         {/* Logo */}
         <Link href="/" aria-label="Erga home" className="shrink-0">
-          <ErgoLogo className="h-9 w-auto" />
+          <ErgoLogo className="h-11 w-auto" />
         </Link>
 
         {/* Desktop nav links */}
-        <ul className="hidden md:flex items-center gap-1">
+        <ul className="hidden lg:flex items-center gap-2">
           {NAV.map((item) => {
             const active = isRouteActive(pathname, item.href);
             return (
@@ -56,7 +52,7 @@ export default function Navbar() {
                 <Link
                   href={item.href}
                   className={[
-                    "block px-3 py-1 text-[14px] font-medium tracking-[-0.01em] transition-colors",
+                    "block px-3 py-2.5 text-[16px] font-medium transition-colors",
                     active ? "text-gold-deep" : "text-navy hover:text-gold-deep",
                   ].join(" ")}
                 >
@@ -75,12 +71,12 @@ export default function Navbar() {
         </ul>
 
         {/* Right group — email + CTA */}
-        <div className="hidden md:flex items-center gap-4 shrink-0">
+        <div className="hidden lg:flex items-center gap-5 shrink-0">
           <TrackedLink
             href={mailLink}
             event="click_email"
             location="navbar"
-            className="hidden lg:flex items-center gap-1.5 text-[13px] font-semibold text-navy hover:text-gold-deep transition-colors"
+            className="hidden xl:flex items-center gap-1.5 text-[15px] font-semibold text-navy hover:text-gold-deep transition-colors"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="2" y="4" width="20" height="16" rx="2" />
@@ -90,9 +86,9 @@ export default function Navbar() {
           </TrackedLink>
           <Link
             href="/electrical#booking"
-            className="px-5 py-2 bg-gold-deep text-white text-[11px] font-medium uppercase tracking-[0.1em] hover:bg-navy transition-colors"
+            className="btn btn-navy !min-h-[46px] !px-5 !text-[16px]"
           >
-            Book a Callout
+            Book a callout
           </Link>
         </div>
 
@@ -101,7 +97,8 @@ export default function Navbar() {
           type="button"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
           aria-expanded={mobileOpen}
-          className="md:hidden flex items-center justify-center min-h-[44px] min-w-[44px] p-2 text-navy"
+          aria-controls="mobile-menu"
+          className="lg:hidden flex items-center justify-center min-h-[44px] min-w-[44px] p-2 text-navy"
           onClick={() => setOpenAt(mobileOpen ? null : pathname)}
         >
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -120,26 +117,29 @@ export default function Navbar() {
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="md:hidden bg-white border-t border-line shadow-xl">
+        <div
+          id="mobile-menu"
+          className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-white pb-20 shadow-xl md:pb-0 lg:hidden"
+        >
           <ul className="divide-y divide-line">
             {NAV.map((item) => (
               <li key={item.label}>
                 <Link
                   href={item.href}
-                  className="block px-6 py-4 text-[14px] font-medium text-navy hover:text-gold transition-colors"
+                  className="display-sm block px-[var(--gutter)] py-4 text-navy"
                   onClick={() => setOpenAt(null)}
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
-            <li className="px-6 py-5">
+            <li className="px-[var(--gutter)] py-5">
               <Link
                 href="/electrical#booking"
-                className="block text-center py-3 bg-gold-deep text-white text-[11px] font-medium uppercase tracking-[0.1em] hover:bg-navy transition-colors"
+                className="btn btn-navy w-full"
                 onClick={() => setOpenAt(null)}
               >
-                Book a Callout
+                Book a callout
               </Link>
             </li>
           </ul>

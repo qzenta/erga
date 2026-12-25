@@ -49,8 +49,6 @@ export default function ResourcesPage() {
       <PageBanner
         title="Resources & Insights"
         subtitle="Calculators, checklists and guides for property owners and tenants in South Africa."
-        image="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=1600&q=80&auto=format&fit=crop"
-        imageAlt="Professional working at desk with documents"
         breadcrumbs={[{ label: "Resources" }]}
       />
 

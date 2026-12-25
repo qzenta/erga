@@ -166,7 +166,7 @@ export default function ElectricalPage() {
       {/* Hero */}
       <section
         className="relative overflow-hidden flex items-center text-16"
-        style={{ minHeight: "clamp(320px, 38vw, 420px)", paddingTop: 60 }}
+        style={{ minHeight: "clamp(320px, 38vw, 420px)", paddingTop: 72 }}
       >
         <Image
           src="/images/electrical/electrician-ladder.jpg"

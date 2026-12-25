@@ -106,8 +106,6 @@ export default function ToolsPage() {
       <PageBanner
         title="Tools & Resources"
         subtitle="Calculators, repair requests and printable guides in one place."
-        image="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1600&q=80&auto=format&fit=crop"
-        imageAlt="Calculator and paperwork on a desk"
         breadcrumbs={[{ label: "Tools" }]}
       />
 
