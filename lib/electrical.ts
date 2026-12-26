@@ -22,6 +22,26 @@ export const TIMINGS = ["As soon as possible", "This week", "Next week", "Any ti
 
 export const bookHref = (job?: JobKey) => (job ? `/book?type=${job}` : "/book");
 
+/* Named on the electrical page and in the data for search engines. */
+export const AREAS = {
+  near: [
+    "Alberante",
+    "Albertsdal",
+    "Alrode",
+    "Brackendowns",
+    "Brackenhurst",
+    "Florentia",
+    "Mayberry Park",
+    "Meyersdal",
+    "New Redruth",
+    "Raceview",
+    "Randhart",
+    "South Crest",
+    "Verwoerdpark",
+  ],
+  further: ["Boksburg", "Germiston", "Glenvista", "Kempton Park", "Mondeor", "Mulbarton"],
+};
+
 type Service = {
   slug: string;
   name: string;
@@ -66,6 +86,14 @@ export const SERVICES: Service[] = [
       {
         q: "What can I check before you come?",
         a: "Note what was switched on when it happened, and whether your neighbours have power. Unplug the last thing you used and try the breaker once. If it trips again, leave it off.",
+      },
+      {
+        q: "Is it the earth leakage unit or a breaker?",
+        a: "The earth leakage unit switches off when current escapes to earth, often through a damp or faulty appliance. A breaker switches off when a circuit is overloaded or shorted. Tell us which one went off when you book.",
+      },
+      {
+        q: "Why does it trip when it rains?",
+        a: "Water may be getting into an outside plug, light, gate motor or cable joint. Leave the outside circuits off until they have been tested.",
       },
       priceQuestion,
     ],
@@ -126,6 +154,10 @@ export const SERVICES: Service[] = [
     ],
     questions: [
       {
+        q: "How do I know the board needs work?",
+        a: "Breakers that trip often, a warm or buzzing cover, burn marks, open gaps between the breakers, no earth leakage unit, or no room left for another circuit. Do not open the cover yourself.",
+      },
+      {
         q: "Will the power be off?",
         a: "Yes, for part of the work. We agree on when with you before we start.",
       },
@@ -153,6 +185,14 @@ export const SERVICES: Service[] = [
       { title: "Network points", body: "Cabling for home offices and small businesses." },
     ],
     questions: [
+      {
+        q: "Does a new plug or light point need a certificate?",
+        a: "New or changed fixed wiring does, for at least the part that changed. We arrange it, and a qualified, registered person inspects, tests and issues it.",
+      },
+      {
+        q: "Why does a geyser or stove need its own circuit?",
+        a: "Both draw a lot of power. On its own breaker, with a switch to isolate it, the appliance cannot overload the plugs around it and can be worked on safely.",
+      },
       {
         q: "Can I buy the fittings myself?",
         a: "Yes. Tell us what you bought when you book, so that we can check it suits the point.",

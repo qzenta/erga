@@ -28,6 +28,13 @@ const nextConfig: NextConfig = {
   images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
+      /* The hosting address showed a second copy of the whole site. */
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "erga-properties.vercel.app" }],
+        destination: "https://www.erga.co.za/:path*",
+        permanent: true,
+      },
       {
         source: "/property-management",
         destination: "/services",

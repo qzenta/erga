@@ -11,6 +11,7 @@ export const metadata = pageMeta({
   description:
     "Erga Concepts (Pty) Ltd, trading as Erga Properties, was incorporated in 2015. Electrical services for homes and businesses, based in Alberton.",
   path: "/about",
+  picture: "about",
 });
 
 const promises = [
@@ -33,6 +34,7 @@ export default function AboutPage() {
     <>
       <PageBanner
         title="About Erga"
+        picture="about"
         subtitle="An electrical services company in Alberton, working for homes and businesses across Gauteng."
         breadcrumbs={[{ label: "About" }]}
       />

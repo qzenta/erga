@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PageBanner from "@/components/PageBanner";
 import PrintButton from "@/components/PrintButton";
 import Logo from "@/components/Logo";
+import { bannerFor } from "@/lib/banners";
 import { GUIDES, guideBySlug } from "@/lib/guides";
 import { pageMeta } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${guide.title} | Erga`,
     description: `${guide.subtitle}. ${guide.summary} Read it online or print it.`,
     path: `/downloads/${slug}`,
+    picture: bannerFor(slug),
   });
 }
 
@@ -36,6 +38,7 @@ export default async function GuidePage({ params }: Props) {
       <div className="print:hidden">
         <PageBanner
           title={guide.title}
+          picture={bannerFor(guide.slug)}
           subtitle={`${guide.subtitle}.`}
           breadcrumbs={[{ label: "Resources", href: "/resources" }, { label: guide.title }]}
         >

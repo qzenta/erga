@@ -13,6 +13,10 @@ const ELECTRICAL_FAQS: Faq[] = [
     a: `${CALLOUT_FEE}, and you pay it only if you decline the quote after the inspection. If you go ahead with the work, there is no separate callout fee.`,
   },
   {
+    q: "Which areas do you cover?",
+    a: "Alberton and its suburbs first, such as Brackendowns, Brackenhurst, Meyersdal and New Redruth, and the rest of Gauteng. Give your suburb when you book, and we tell you if it is too far.",
+  },
+  {
     q: "Can you arrange a Certificate of Compliance?",
     a: "Yes. We arrange it from start to finish. A qualified, registered person inspects and tests the installation, and issues the certificate once it passes. Repairs are quoted first and need your approval.",
   },

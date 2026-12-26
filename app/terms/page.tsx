@@ -6,11 +6,12 @@ export const metadata = pageMeta({
   description:
     "Terms of use for the Erga website, under the laws of the Republic of South Africa.",
   path: "/terms",
+  picture: "terms",
 });
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms and Conditions" updated="20 April 2026">
+    <LegalPage picture="terms" title="Terms and Conditions" updated="20 April 2026">
       <Block title="1. Acceptance">
         By accessing www.erga.co.za you agree to these Terms. If you do
         not accept them, please do not use the site.

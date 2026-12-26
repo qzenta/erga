@@ -150,7 +150,8 @@ export default function HomePage() {
         <div className="wrap grid items-end gap-6 lg:grid-cols-[1fr_1.25fr] lg:gap-8">
           <div>
             <h2 className="display-lg run-tap mb-6">Real work, no stock pictures</h2>
-            <p className="lead mb-10 lg:mb-14">Boards, cables and lights, photographed as they are.</p>
+            <p className="lead mb-10 lg:mb-14">Boards, cables and lights, photographed as they are. The other
+              pictures on this site are drawings.</p>
             <figure>
               <div className="relative aspect-[2/1] w-full">
                 <Image

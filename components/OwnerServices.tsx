@@ -41,6 +41,7 @@ export default function OwnerServices() {
     <>
       <PageBanner
         title="Our Services"
+        picture="tenants"
         subtitle="From managing agent mandates to direct portfolio management — professional, accountable, and transparent."
         breadcrumbs={[{ label: "Services" }]}
       />

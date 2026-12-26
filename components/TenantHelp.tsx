@@ -36,6 +36,7 @@ export default function TenantHelp() {
     <>
       <PageBanner
         title="Tenant help"
+        picture="tenants"
         subtitle="For people who already rent through Erga."
         breadcrumbs={[{ label: "Tenant help" }]}
       >
