@@ -6,7 +6,8 @@ import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileActionBar from "@/components/MobileActionBar";
 import AnalyticsConsent from "@/components/AnalyticsConsent";
-import { SITE } from "@/lib/site";
+import StructuredData from "@/components/StructuredData";
+import { BASE, businessData } from "@/lib/seo";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -23,51 +24,8 @@ const cormorant = Cormorant_Garamond({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.erga.co.za"),
-  title: {
-    default: "Electrician Alberton | Erga Electrical Services",
-    template: "%s | Erga",
-  },
-  description:
-    "Electrician in Alberton, serving Gauteng. On-site inspection and a clear quote before any work starts. Book a callout online in minutes.",
-  keywords: [
-    "electrician Alberton",
-    "certificate of compliance Gauteng",
-    "DB board upgrade",
-    "emergency electrician Alberton",
-    "Erga Electrical Services",
-    "electrical services Gauteng",
-  ],
-  icons: {
-    icon: { url: "/erga_icon_64.png", sizes: "64x64", type: "image/png" },
-    apple: { url: "/erga_icon_180.png", sizes: "180x180", type: "image/png" },
-  },
-  openGraph: {
-    title: "Electrician Alberton | Erga Electrical Services",
-    description:
-      "Electrician in Alberton, serving Gauteng. On-site inspection and a clear quote before any work starts.",
-    url: "https://www.erga.co.za",
-    siteName: "Erga Electrical Services",
-    locale: "en_ZA",
-    type: "website",
-    images: [{ url: "/images/electrical/electrician-ladder.jpg" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Electrician Alberton | Erga Electrical Services",
-    description:
-      "Electrician in Alberton, serving Gauteng. On-site inspection and a clear quote before any work starts.",
-  },
-};
-
-/* Local-business structured data — only facts already on the site. */
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Electrician",
-  name: SITE.name,
-  url: "https://www.erga.co.za",
-  email: SITE.email,
-  areaServed: "Alberton, Gauteng",
+  metadataBase: new URL(BASE),
+  title: { default: "Erga Electrical Services", template: "%s | Erga" },
 };
 
 export default function RootLayout({
@@ -79,10 +37,7 @@ export default function RootLayout({
       className={`${dmSans.variable} ${cormorant.variable} h-full antialiased`}
     >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <StructuredData data={businessData} />
       </head>
       <body className="min-h-full flex flex-col bg-white text-navy pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
         <a href="#main" className="skip-link">Skip to the content</a>

@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import ContactForm from "@/components/ContactForm";
 import PageBanner from "@/components/PageBanner";
 import TrackedLink from "@/components/TrackedLink";
 import { bookHref } from "@/lib/electrical";
 import { SITE, mailLink, whatsappLink } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Contact Erga | Electrician in Alberton" },
+export const metadata = pageMeta({
+  title: "Contact Erga | Electrician in Alberton",
   description:
     "Reach Erga in Alberton by WhatsApp, email or this form. For electrical work, and for people who rent through Erga. We reply within one business day.",
-  alternates: { canonical: "/contact" },
-};
+  path: "/contact",
+});
 
 const aside = "mb-2 !font-sans text-[18px] !tracking-normal text-navy";
 

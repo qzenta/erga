@@ -1,18 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import RouteBoard from "@/components/RouteBoard";
 import TrackedLink from "@/components/TrackedLink";
 import { CALLOUT_FEE, SERVICES, bookHref } from "@/lib/electrical";
 import { OWNER_SERVICES_OPEN, SITE, whatsappLink } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Electrician Alberton | Erga Electrical Services Gauteng",
-  },
+export const metadata = pageMeta({
+  title: "Electrician Alberton | Erga Electrical Services Gauteng",
   description:
     "Electrician in Alberton, serving Gauteng. On-site inspection and a clear quote before any work starts. Book a callout online in minutes.",
-};
+  path: "/",
+});
 
 /* ─── Copy ─────────────────────────────────────────────────────────────── */
 
@@ -150,8 +149,8 @@ export default function HomePage() {
       <section className="band run bg-white">
         <div className="wrap grid items-end gap-6 lg:grid-cols-[1fr_1.25fr] lg:gap-8">
           <div>
-            <h2 className="display-lg run-tap mb-6">Photographed on our own jobs</h2>
-            <p className="lead mb-10 lg:mb-14">No stock pictures. These are Erga&apos;s own.</p>
+            <h2 className="display-lg run-tap mb-6">Real work, no stock pictures</h2>
+            <p className="lead mb-10 lg:mb-14">Boards, cables and lights, photographed as they are.</p>
             <figure>
               <div className="relative aspect-[2/1] w-full">
                 <Image

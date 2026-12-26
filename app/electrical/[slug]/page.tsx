@@ -3,8 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageBanner from "@/components/PageBanner";
 import QuestionList from "@/components/QuestionList";
+import StructuredData from "@/components/StructuredData";
 import TrackedLink from "@/components/TrackedLink";
 import { SERVICES, bookHref, serviceBySlug } from "@/lib/electrical";
+import { pageMeta, serviceData } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -18,11 +20,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = serviceBySlug((await params).slug);
   if (!service) return {};
-  return {
-    title: service.metaTitle,
+  return pageMeta({
+    title: `${service.metaTitle} | Erga`,
     description: service.metaDescription,
-    alternates: { canonical: `/electrical/${service.slug}` },
-  };
+    path: `/electrical/${service.slug}`,
+  });
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -34,6 +36,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
+      <StructuredData data={serviceData(service.name, service.metaDescription, `/electrical/${service.slug}`)} />
       <PageBanner
         title={service.heading}
         subtitle={service.intro}

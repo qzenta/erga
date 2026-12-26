@@ -79,7 +79,7 @@ export const SERVICES: Service[] = [
       "A Certificate of Compliance says that a qualified, registered person inspected and tested the fixed wiring and found it in order. We arrange the inspection, price any repairs and see it through to the certificate.",
     metaTitle: "Electrical CoC Alberton and Gauteng",
     metaDescription:
-      "Selling or transferring a property in Gauteng? Erga arranges the electrical Certificate of Compliance: inspection, a quote for repairs and the certificate from a qualified, registered person.",
+      "Selling a property in Gauteng? Erga arranges the electrical certificate (CoC). A qualified, registered person inspects, tests and issues it.",
     job: "certificate",
     cta: "Request a certificate",
     listTitle: "How it works",
@@ -114,7 +114,7 @@ export const SERVICES: Service[] = [
       "Older homes were wired for fewer appliances. If the board is full, or the wiring is tired, the electrician tells you what must change now and what can wait.",
     metaTitle: "DB Board Upgrades and Rewiring Alberton",
     metaDescription:
-      "Distribution board upgrades and rewiring for homes and businesses in Alberton and across Gauteng. On-site inspection and an itemised quote before any work starts.",
+      "Distribution board upgrades and rewiring for homes and businesses in Alberton and across Gauteng. An itemised quote before any work starts.",
     job: "work",
     cta: "Plan the work",
     listTitle: "What we do",

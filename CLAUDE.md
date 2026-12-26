@@ -28,9 +28,9 @@ Never push to `master`, and never merge, without Daniel's yes.
 - Certificates of Compliance: Erga arranges it, and "a qualified, registered person" inspects, tests and issues it. Use those words everywhere. Never say that Erga or its electrician issues certificates or is registered.
 - Do not name the electrician, and do not use "he" or "she" for the electrician.
 - Owner services (letting, rental management, rent collection) are switched off in `lib/site.ts` until a Fidelity Fund Certificate exists.
-- Photos are Erga's own work. No stock photos and no generated people.
+- Photos show real work and came from Erga's electrician, who agreed to their use. Do not say more than that. No stock photos and no generated people.
 - The phone number is not displayed. The WhatsApp link stays, and info@erga.co.za is shown.
-- The logo does not change.
+- The logo files are in `public/logo`, and the browser icons in `app`. Use `components/Logo.tsx`; never redraw, recolor or stretch the logo.
 - Plain words, short sentences, no em dashes.
 
 ## Look
@@ -46,13 +46,17 @@ Never push to `master`, and never merge, without Daniel's yes.
 - `lib/site.ts`: company details, WhatsApp link, owner services switch
 - `lib/electrical.ts`: electrical services, their pages, the booking choices and the callout fee
 - `lib/faqs.ts`: questions and answers
+- `lib/guides.ts`: printable guides, with the laws they rest on and the date they were checked
+- `lib/calculators.ts`: calculator sums, with the source and date of every rate and fee. Check them each April (deeds office, SARS), each July (attorneys) and when prime changes
 - `lib/contact.ts`: what a message can be about; `/contact?about=repair` opens the form on that choice
 - `components/FormParts.tsx`: labels, errors and choice lists for both forms
 - `components/BookingForm.tsx`: the four-step booking at `/book`; `/book?type=emergency` opens on the second step
 - `lib/consent.ts` and `components/AnalyticsConsent.tsx`: Google Analytics and Clarity load only after Accept
-- `lib/brevo.ts`: sends mail through Brevo
+- `lib/seo.ts`: titles, descriptions, share cards and facts for search engines. Every page uses `pageMeta`
+- `lib/forms.ts`: the checks and the mail layout that both forms share on the server
+- `lib/brevo.ts`: sends mail through Brevo. `NOTIFY_EMAIL_COPY` in Vercel adds a second address that gets every enquiry
 - `app/api/contact` and `app/api/electrical-booking`: the two forms
-- `next.config.ts`: redirects and security headers
+- `next.config.ts`: redirects and security headers. A new outside service must be added to the content policy there, or the browser blocks it
 
 ## Secrets
 

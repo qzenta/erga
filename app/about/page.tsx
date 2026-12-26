@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
 import TrackedLink from "@/components/TrackedLink";
 import { CALLOUT_FEE, bookHref } from "@/lib/electrical";
 import { OWNER_SERVICES_OPEN, SITE } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "About Erga | Electrical Services in Alberton" },
+export const metadata = pageMeta({
+  title: "About Erga | Electrical Services in Alberton",
   description:
     "Erga Concepts (Pty) Ltd, trading as Erga Properties, was incorporated in 2015. Electrical services for homes and businesses, based in Alberton.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const promises = [
   { title: "A visit before a price", body: "The electrician sees the job first, so the quote is for your job and not a guess." },

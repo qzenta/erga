@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import ErgoLogo from "@/components/ui/ErgoLogo";
+import Logo from "@/components/Logo";
 import TrackedLink from "@/components/TrackedLink";
 import { OWNER_SERVICES_OPEN, SITE, mailLink } from "@/lib/site";
 
@@ -20,6 +20,10 @@ const NAV = [
 function isRouteActive(pathname: string, href: string): boolean {
   return pathname.startsWith(href);
 }
+
+/* "page" for the page itself, "true" for a page inside that part of the site */
+const currentMark = (pathname: string, href: string) =>
+  pathname === href ? "page" : isRouteActive(pathname, href) ? "true" : undefined;
 
 /* ─── Component ───────────────────────────────────────────────────────── */
 export default function Navbar() {
@@ -40,7 +44,7 @@ export default function Navbar() {
       <nav className="relative wrap h-full flex items-center justify-between">
         {/* Logo */}
         <Link href="/" aria-label="Erga home" className="shrink-0">
-          <ErgoLogo className="h-11 w-auto" />
+          <Logo className="h-11 w-auto" />
         </Link>
 
         {/* Desktop nav links */}
@@ -51,6 +55,7 @@ export default function Navbar() {
               <li key={item.label}>
                 <Link
                   href={item.href}
+                  aria-current={currentMark(pathname, item.href)}
                   className={[
                     "block px-3 py-2.5 text-[16px] font-medium transition-colors",
                     active ? "text-gold-deep" : "text-navy hover:text-gold-deep",
@@ -126,6 +131,7 @@ export default function Navbar() {
               <li key={item.label}>
                 <Link
                   href={item.href}
+                  aria-current={currentMark(pathname, item.href)}
                   className="display-sm block px-[var(--gutter)] py-4 text-navy"
                   onClick={() => setOpenAt(null)}
                 >

@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import StructuredData from "@/components/StructuredData";
+import { breadcrumbData } from "@/lib/seo";
 
 type Crumb = { label: string; href?: string };
 
@@ -18,6 +20,7 @@ export default function PageBanner({ title, subtitle, breadcrumbs, children }: P
       <div className="wrap pb-14 pt-10 md:pb-20 md:pt-16">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-7">
+            <StructuredData data={breadcrumbData(breadcrumbs)} />
             <ol className="flex flex-wrap items-center gap-2 text-[15px] text-mist-on-navy">
               <li>
                 <Link href="/" className="underline-offset-4 hover:underline">Home</Link>

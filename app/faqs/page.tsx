@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
 import QuestionList from "@/components/QuestionList";
 import { FAQ_GROUPS } from "@/lib/faqs";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Questions and Answers | Erga" },
+export const metadata = pageMeta({
+  title: "Questions About Electricians and Certificates | Erga",
   description:
-    "Answers about booking an electrician, callout fees, compliance certificates and help for tenants.",
-  alternates: { canonical: "/faqs" },
-};
+    "Answers about booking an electrician, the callout fee, electrical compliance certificates and renting through Erga.",
+  path: "/faqs",
+});
 
 export default function FAQsPage() {
   return (

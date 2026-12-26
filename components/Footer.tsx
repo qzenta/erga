@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ErgoLogo from "@/components/ui/ErgoLogo";
+import Logo from "@/components/Logo";
 import TrackedLink from "@/components/TrackedLink";
 import { CookieChoicesButton } from "@/components/AnalyticsConsent";
 import { OWNER_SERVICES_OPEN, SITE, mailLink, whatsappLink } from "@/lib/site";
@@ -18,7 +18,7 @@ const columns = [
     title: OWNER_SERVICES_OPEN ? "Property" : "Tenants",
     links: [
       { href: "/services", label: OWNER_SERVICES_OPEN ? "Property management" : "Tenant help" },
-      { href: "/tools", label: "Checklists and rules" },
+      { href: "/services#documents", label: "Checklists and rules" },
       { href: "/calculator", label: "Calculators" },
       { href: "/faqs", label: "Common questions" },
     ],
@@ -46,7 +46,7 @@ export default function Footer() {
     <footer className="mt-auto border-t border-white/15 bg-navy-deep text-mist-on-navy">
       <div className="wrap grid gap-12 py-14 lg:grid-cols-[1.3fr_2.4fr] lg:gap-20 lg:py-20">
         <div className="grid content-start justify-items-start gap-5">
-          <ErgoLogo className="h-12 w-auto brightness-0 invert" />
+          <Logo onNavy className="h-14 w-auto" />
           <address className="not-italic">
             Alberton, Gauteng, by appointment
             <br />

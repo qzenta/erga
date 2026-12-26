@@ -557,3 +557,15 @@ body {
     transition: none;
   }
 }
+
+/* On paper: the page itself, without the menu, footer and buttons */
+@media print {
+  body {
+    padding: 0 !important;
+    font-size: 11pt;
+  }
+
+  body > :not(main) {
+    display: none !important;
+  }
+}

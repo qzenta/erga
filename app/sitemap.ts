@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SERVICES } from "@/lib/electrical";
-
-const BASE = "https://www.erga.co.za";
+import { GUIDES } from "@/lib/guides";
+import { BASE } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
@@ -13,6 +13,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/contact",
     "/about",
     "/faqs",
+    "/resources",
+    "/calculator",
+    ...GUIDES.map((guide) => `/downloads/${guide.slug}`),
     "/privacy",
     "/terms",
     "/cookies",

@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
@@ -6,15 +5,14 @@ import QuestionList from "@/components/QuestionList";
 import TrackedLink from "@/components/TrackedLink";
 import { CALLOUT_FEE, SERVICES, bookHref } from "@/lib/electrical";
 import { whatsappLink } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Electrician Alberton | CoC and Electrical Services Gauteng | Erga",
-  },
+export const metadata = pageMeta({
+  title: "Electrical Services in Alberton and Gauteng | Erga",
   description:
-    "Electrician in Alberton, serving Gauteng. On-site inspection, clear quotes, Certificates of Compliance (CoC) and emergency callouts. Book online in minutes.",
-  alternates: { canonical: "/electrical" },
-};
+    "Fault finding, compliance certificates, rewiring, installations and emergencies in Alberton and across Gauteng. A written price before any work starts.",
+  path: "/electrical",
+});
 
 const photos = [
   { src: "/images/electrical/electrician-seated.jpg", alt: "An electrician joining cables beside an open cabinet", caption: "Joining supply cables", position: "50% 38%" },
@@ -82,7 +80,7 @@ export default function ElectricalPage() {
 
       <section className="band run bg-mist">
         <div className="wrap">
-          <h2 className="display-lg run-tap">From our own jobs</h2>
+          <h2 className="display-lg run-tap">Real work, no stock pictures</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3 lg:mt-14">
             {photos.map((photo) => (
               <figure key={photo.src}>
