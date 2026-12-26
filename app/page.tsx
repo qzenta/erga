@@ -117,18 +117,15 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <figure className="order-1 flex flex-col lg:order-2">
-              <div className="relative aspect-[4/3] w-full lg:aspect-auto lg:min-h-[480px] lg:flex-1">
-                <Image
-                  src="/images/electrical/electrician-seated.jpg"
-                  alt="An electrician beside an open cable cabinet, joining cables"
-                  fill
-                  sizes="(max-width: 1023px) 100vw, 36vw"
-                  className="object-cover object-[50%_38%]"
-                />
-              </div>
-              <figcaption className="pt-3 text-[15px] text-soft">Joining supply cables in a main cabinet</figcaption>
-            </figure>
+            <div className="relative order-1 aspect-[10/11] w-full lg:order-2 lg:self-center">
+              <Image
+                src="/images/drawings/house-wiring.jpg"
+                alt="Drawing of a house cut open, with cables from one board to the lights, plugs, stove and geyser"
+                fill
+                sizes="(max-width: 1023px) 100vw, 36vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -147,35 +144,25 @@ export default function HomePage() {
       </section>
 
       <section className="band run bg-white">
-        <div className="wrap grid items-end gap-6 lg:grid-cols-[1fr_1.25fr] lg:gap-8">
-          <div>
-            <h2 className="display-lg run-tap mb-6">Real work, no stock pictures</h2>
-            <p className="lead mb-10 lg:mb-14">Boards, cables and lights, photographed as they are. The other
-              pictures on this site are drawings.</p>
-            <figure>
-              <div className="relative aspect-[2/1] w-full">
-                <Image
-                  src="/images/electrical/ceiling-lighting.jpg"
-                  alt="Ceiling with recessed blue light strips and a round central fitting"
-                  fill
-                  sizes="(max-width: 1023px) 100vw, 40vw"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="pt-3 text-[15px] text-soft">Recessed ceiling lighting</figcaption>
-            </figure>
+        <div className="wrap split items-center">
+          <div className="grid gap-6">
+            <h2 className="display-lg run-tap">Real work, no stock pictures</h2>
+            <p className="lead">
+              Every photo on this site shows real work. The other pictures are
+              drawings.
+            </p>
           </div>
           <figure>
-            <div className="relative aspect-[5/4] w-full">
+            <div className="relative aspect-[2/1] w-full">
               <Image
-                src="/images/electrical/panel-closeup.jpg"
-                alt="Open distribution board with red, white, blue and yellow supply cables"
+                src="/images/electrical/ceiling-lighting.jpg"
+                alt="Ceiling with recessed blue light strips and a round central fitting"
                 fill
-                sizes="(max-width: 1023px) 100vw, 50vw"
-                className="object-cover object-[50%_22%]"
+                sizes="(max-width: 899px) 100vw, 44vw"
+                className="object-cover"
               />
             </div>
-            <figcaption className="pt-3 text-[15px] text-soft">Supply cables in a distribution board</figcaption>
+            <figcaption className="pt-3 text-[15px] text-soft">Recessed ceiling lighting</figcaption>
           </figure>
         </div>
       </section>

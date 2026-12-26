@@ -15,12 +15,6 @@ export const metadata = pageMeta({
   picture: "electrical",
 });
 
-const photos = [
-  { src: "/images/electrical/electrician-seated.jpg", alt: "An electrician joining cables beside an open cabinet", caption: "Joining supply cables", position: "50% 38%" },
-  { src: "/images/electrical/electrician-ladder.jpg", alt: "An electrician connecting cables in an open distribution board", caption: "Connecting a distribution board", position: "50% 12%" },
-  { src: "/images/electrical/ceiling-lighting.jpg", alt: "Ceiling with recessed blue light strips and a round central fitting", caption: "Recessed ceiling lighting", position: "50% 50%" },
-];
-
 const questions = [
   {
     q: "What happens if I decline the quote?",
@@ -76,30 +70,7 @@ export default function ElectricalPage() {
         </div>
       </section>
 
-      <section className="band run bg-mist">
-        <div className="wrap">
-          <h2 className="display-lg run-tap">Real work, no stock pictures</h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3 lg:mt-14">
-            {photos.map((photo) => (
-              <figure key={photo.src}>
-                <div className="relative aspect-[4/5] w-full">
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 767px) 100vw, 30vw"
-                    className="object-cover"
-                    style={{ objectPosition: photo.position }}
-                  />
-                </div>
-                <figcaption className="pt-3 text-[15px] text-soft">{photo.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="areas" className="band run bg-white">
+      <section id="areas" className="band run bg-mist">
         <div className="wrap split">
           <div className="grid content-start gap-6">
             <h2 className="display-lg run-tap">Where we work</h2>
@@ -108,8 +79,17 @@ export default function ElectricalPage() {
               list? Give your suburb when you book, and we tell you if it is
               too far.
             </p>
+            <div className="relative aspect-[3/2] w-full">
+              <Image
+                src="/images/drawings/street-map.jpg"
+                alt="Drawing of a street map with five pins joined by a gold cable"
+                fill
+                sizes="(max-width: 899px) 100vw, 44vw"
+                className="object-cover"
+              />
+            </div>
           </div>
-          <dl className="border-b border-line-strong">
+          <dl className="self-start border-b border-line-strong">
             {[
               ["In Alberton", AREAS.near],
               ["Close by", AREAS.further],
@@ -123,7 +103,7 @@ export default function ElectricalPage() {
         </div>
       </section>
 
-      <section id="callout-faq" className="band run bg-mist">
+      <section id="callout-faq" className="band run bg-white">
         <div className="wrap split">
           <h2 className="display-lg run-tap">The callout fee, in plain words</h2>
           <QuestionList items={questions} />
