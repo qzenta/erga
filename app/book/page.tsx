@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import BookingForm from "@/components/BookingForm";
 import PageBanner from "@/components/PageBanner";
 import { CALLOUT_FEE } from "@/lib/electrical";
 import { SITE, mailLink, whatsappLink } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Book an electrician",
+export const metadata = pageMeta({
+  title: "Book an Electrician in Alberton | Erga",
   description:
     "Book an Erga electrician in Alberton or elsewhere in Gauteng. Four short steps, and a reply within one business day.",
-  alternates: { canonical: "/book" },
-};
+  path: "/book",
+});
 
 export default function BookPage() {
   return (

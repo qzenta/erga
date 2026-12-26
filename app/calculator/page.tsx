@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
-import PageBanner from "@/components/PageBanner";
 import CalculatorHub from "@/components/CalculatorHub";
+import PageBanner from "@/components/PageBanner";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Property Calculators | Erga Properties" },
+export const metadata = pageMeta({
+  title: "Bond, Affordability and Transfer Cost Calculators | Erga",
   description:
-    "Free South African property calculators — bond repayments, affordability, rental yield estimator, and transfer cost calculator. Prime rate of 10.75% checked in December 2026.",
-};
+    "Work out a bond repayment, what you can afford, rental yield and transfer costs in South Africa. Rates and fees checked in December 2026.",
+  path: "/calculator",
+});
 
 export default function CalculatorPage() {
   return (
     <>
       <PageBanner
-        title="Property Calculators"
-        subtitle="Bond repayments, affordability, rental yield, and transfer costs — all in one place."
-        breadcrumbs={[{ label: "Tools", href: "/tools" }, { label: "Calculators" }]}
+        title="Property calculators"
+        subtitle="Four sums to do before you buy, sell or let."
+        breadcrumbs={[{ label: "Resources", href: "/resources" }, { label: "Calculators" }]}
       />
       <CalculatorHub />
     </>

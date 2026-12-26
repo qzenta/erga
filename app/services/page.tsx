@@ -1,22 +1,23 @@
-import type { Metadata } from "next";
 import OwnerServices from "@/components/OwnerServices";
 import TenantHelp from "@/components/TenantHelp";
+import { pageMeta } from "@/lib/seo";
 import { OWNER_SERVICES_OPEN } from "@/lib/site";
 
-export const metadata: Metadata = {
-  ...(OWNER_SERVICES_OPEN
+export const metadata = pageMeta(
+  OWNER_SERVICES_OPEN
     ? {
-        title: { absolute: "Property Management | Erga Properties" },
+        title: "Property Management in Gauteng | Erga Properties",
         description:
           "Rental property management in Gauteng, with a written scope, a clear fee and monthly reporting.",
+        path: "/services",
       }
     : {
-        title: { absolute: "Tenant Help | Erga Properties" },
+        title: "Tenant Help: Repairs, Leases and Guides | Erga",
         description:
           "Help for tenants who rent through Erga: report a repair, ask about your lease, and find checklists and rules.",
-      }),
-  alternates: { canonical: "/services" },
-};
+        path: "/services",
+      },
+);
 
 export default function ServicesPage() {
   return OWNER_SERVICES_OPEN ? <OwnerServices /> : <TenantHelp />;

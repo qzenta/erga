@@ -1,8 +1,10 @@
 import Link from "next/link";
+import LinkRows from "@/components/LinkRows";
 import PageBanner from "@/components/PageBanner";
 import QuestionList from "@/components/QuestionList";
 import { contactHref } from "@/lib/contact";
 import { TENANT_FAQS } from "@/lib/faqs";
+import { GUIDES } from "@/lib/guides";
 
 const needs = [
   {
@@ -22,12 +24,11 @@ const needs = [
   },
 ];
 
-const documents = [
-  { title: "Move-in checklist", body: "What to do before and on the day.", href: "/downloads/tenant-checklist" },
-  { title: "Tenant code of conduct", body: "What is expected of everyone who rents.", href: "/downloads/tenant-code-of-conduct" },
-  { title: "Property rules", body: "How the property and shared spaces are used.", href: "/downloads/property-rules" },
-  { title: "Lease renewal guide", body: "What happens when a lease comes to its end.", href: "/downloads/lease-renewal-guide" },
-];
+const documents = GUIDES.filter((guide) => guide.group === "tenant").map((guide) => ({
+  title: guide.title,
+  body: guide.summary,
+  href: `/downloads/${guide.slug}`,
+}));
 
 /* Shown on /services while OWNER_SERVICES_OPEN is false in lib/site.ts. */
 export default function TenantHelp() {
@@ -46,14 +47,14 @@ export default function TenantHelp() {
       <section className="band run bg-white">
         <div className="wrap">
           <h2 className="display-lg run-tap">What do you need?</h2>
-          <Rows items={needs} />
+          <LinkRows items={needs} />
         </div>
       </section>
 
       <section id="documents" className="band run bg-mist">
         <div className="wrap">
           <h2 className="display-lg run-tap">Checklists and rules</h2>
-          <Rows items={documents} />
+          <LinkRows items={documents} />
         </div>
       </section>
 
@@ -64,20 +65,5 @@ export default function TenantHelp() {
         </div>
       </section>
     </>
-  );
-}
-
-function Rows({ items }: { items: { title: string; body: string; href: string }[] }) {
-  return (
-    <ul className="mt-10 lg:mt-14">
-      {items.map((item) => (
-        <li key={item.href} className="border-t border-line-strong last:border-b">
-          <Link href={item.href} className="index-row">
-            <span className="display-sm">{item.title}</span>
-            <span className="text-soft">{item.body}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
   );
 }
