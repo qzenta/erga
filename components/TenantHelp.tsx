@@ -1,33 +1,32 @@
 import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
-import Button from "@/components/ui/Button";
+import QuestionList from "@/components/QuestionList";
+import { contactHref } from "@/lib/contact";
+import { TENANT_FAQS } from "@/lib/faqs";
 
 const needs = [
   {
     title: "Report a repair",
-    body: "Tell us the address, what is wrong and since when. Choose Tenant Enquiry on the form.",
-    href: "/contact",
-    cta: "Send a repair request",
+    body: "Give the address, what is wrong and since when.",
+    href: contactHref("repair"),
   },
   {
-    title: "Something electrical",
-    body: "Sparks, a burning smell or shocks: switch off at the main board if you can reach it safely, keep away, then book and say it is an emergency.",
-    href: "/book",
-    cta: "Book an electrician",
+    title: "Ask about your lease or a payment",
+    body: "Ask in writing, so that you have a record.",
+    href: contactHref("lease"),
   },
   {
-    title: "Your lease or a payment",
-    body: "Ask us in writing so that you have a record. Please do not send identity or bank documents by email.",
-    href: "/contact",
-    cta: "Ask a question",
+    title: "Something electrical is unsafe",
+    body: "Burning smell, sparks or shocks. What to do first, and how to reach us.",
+    href: "/electrical/emergency",
   },
 ];
 
 const documents = [
-  { title: "Move-in checklist", href: "/downloads/tenant-checklist" },
-  { title: "Tenant code of conduct", href: "/downloads/tenant-code-of-conduct" },
-  { title: "Property rules", href: "/downloads/property-rules" },
-  { title: "Lease renewal guide", href: "/downloads/lease-renewal-guide" },
+  { title: "Move-in checklist", body: "What to do before and on the day.", href: "/downloads/tenant-checklist" },
+  { title: "Tenant code of conduct", body: "What is expected of everyone who rents.", href: "/downloads/tenant-code-of-conduct" },
+  { title: "Property rules", body: "How the property and shared spaces are used.", href: "/downloads/property-rules" },
+  { title: "Lease renewal guide", body: "What happens when a lease comes to its end.", href: "/downloads/lease-renewal-guide" },
 ];
 
 /* Shown on /services while OWNER_SERVICES_OPEN is false in lib/site.ts. */
@@ -35,49 +34,50 @@ export default function TenantHelp() {
   return (
     <>
       <PageBanner
-        title="For tenants"
-        subtitle="Help for people who already rent through Erga."
-        breadcrumbs={[{ label: "For tenants" }]}
-      />
+        title="Tenant help"
+        subtitle="For people who already rent through Erga."
+        breadcrumbs={[{ label: "Tenant help" }]}
+      >
+        <Link href={contactHref("repair")} className="btn btn-gold">
+          Report a repair
+        </Link>
+      </PageBanner>
 
-      <section className="bg-white text-16">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="font-display text-[clamp(28px,3.6vw,44px)] text-navy mb-8">What do you need?</h2>
-          <ul className="border-t border-line">
-            {needs.map((need) => (
-              <li
-                key={need.title}
-                className="grid gap-4 border-b border-line py-7 md:grid-cols-[1fr_1.6fr_auto] md:items-center md:gap-10"
-              >
-                <h3 className="text-[20px] font-semibold text-navy">{need.title}</h3>
-                <p className="text-navy/80 leading-relaxed">{need.body}</p>
-                <Button href={need.href} variant="primary">
-                  {need.cta}
-                </Button>
-              </li>
-            ))}
-          </ul>
+      <section className="band run bg-white">
+        <div className="wrap">
+          <h2 className="display-lg run-tap">What do you need?</h2>
+          <Rows items={needs} />
         </div>
       </section>
 
-      <section className="bg-cream border-t border-line text-16">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <h2 className="font-display text-[clamp(28px,3.6vw,44px)] text-navy mb-6">Checklists and rules</h2>
-          <ul className="grid gap-x-12 sm:grid-cols-2">
-            {documents.map((doc) => (
-              <li key={doc.href} className="border-b border-line">
-                <Link
-                  href={doc.href}
-                  className="flex min-h-[56px] items-center justify-between gap-4 py-3 font-semibold text-navy hover:text-gold-deep transition-colors"
-                >
-                  {doc.title}
-                  <span aria-hidden="true">&rarr;</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+      <section id="documents" className="band run bg-mist">
+        <div className="wrap">
+          <h2 className="display-lg run-tap">Checklists and rules</h2>
+          <Rows items={documents} />
+        </div>
+      </section>
+
+      <section className="band run bg-white">
+        <div className="wrap split">
+          <h2 className="display-lg run-tap">Good to know</h2>
+          <QuestionList items={TENANT_FAQS} />
         </div>
       </section>
     </>
+  );
+}
+
+function Rows({ items }: { items: { title: string; body: string; href: string }[] }) {
+  return (
+    <ul className="mt-10 lg:mt-14">
+      {items.map((item) => (
+        <li key={item.href} className="border-t border-line-strong last:border-b">
+          <Link href={item.href} className="index-row">
+            <span className="display-sm">{item.title}</span>
+            <span className="text-soft">{item.body}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

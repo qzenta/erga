@@ -60,10 +60,6 @@ export const metadata: Metadata = {
   },
 };
 
-/* Inline script (before hydration): marks the document as JS-enabled so the
-   .reveal pre-reveal hiding in globals.css only applies when it can resolve. */
-const jsFlagScript = 'document.documentElement.classList.add("js")';
-
 /* Local-business structured data — only facts already on the site. */
 const jsonLd = {
   "@context": "https://schema.org",
@@ -80,11 +76,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
       className={`${dmSans.variable} ${cormorant.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: jsFlagScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

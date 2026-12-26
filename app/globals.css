@@ -110,28 +110,6 @@ body {
   outline-color: var(--color-navy-deep);
 }
 
-/* ─── Motion ───────────────────────────────────────────────────────────── */
-/* All transforms/animation below are opt-out under prefers-reduced-motion. */
-
-@media (prefers-reduced-motion: no-preference) {
-  /* Reveal on scroll — opacity 0→1, translateY 16px→0, 500ms ease-out.
-     Hiding is scoped under .js (set by a tiny inline script in layout.tsx)
-     so content is never invisible when JavaScript doesn't run. */
-  .js .reveal:not(.reveal-visible) {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  .js .reveal {
-    transition: opacity 500ms ease-out, transform 500ms ease-out;
-  }
-
-  .reveal.reveal-visible {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* ─── Shared look ──────────────────────────────────────────────────────── */
 
 :root {

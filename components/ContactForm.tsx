@@ -1,218 +1,220 @@
 "use client";
 
-import { useState } from "react";
-import { OWNER_SERVICES_OPEN } from "@/lib/site";
-
-type Status = "idle" | "submitting" | "success" | "error";
-
-type FieldErrors = Partial<Record<"name" | "email" | "enquiryType" | "message", string>>;
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
+import { Choices, Field } from "@/components/FormParts";
+import { trackGenerateLead } from "@/lib/analytics";
+import { TOPICS, isTopic } from "@/lib/contact";
+import { SITE, mailLink, whatsappLink } from "@/lib/site";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function FieldError({ id, message }: { id: string; message?: string }) {
-  if (!message) return null;
-  return (
-    <p id={id} className="text-red-700 text-[13px] mt-1.5">
-      {message}
-    </p>
-  );
+const empty = {
+  topic: "",
+  property: "",
+  message: "",
+  name: "",
+  email: "",
+  phone: "",
+  website: "",
+};
+
+type Values = typeof empty;
+type Key = keyof Values;
+type Errors = Partial<Record<Key, string>>;
+
+/* In the order of the fields, because the first error gets the focus. */
+function check(v: Values): Errors {
+  const e: Errors = {};
+  if (!isTopic(v.topic)) e.topic = "Choose what it is about.";
+  if (v.topic === "repair" && !v.property.trim()) e.property = "Enter the address of the property.";
+  if (v.message.trim().length < 10) e.message = "Add a little more, so that we can help.";
+  if (!v.name.trim()) e.name = "Enter your name.";
+  if (!EMAIL_RE.test(v.email.trim())) e.email = "Enter an email address we can reply to.";
+  return e;
 }
 
+/* /contact?about=repair, for example, opens with that choice made. */
 export default function ContactForm() {
-  const [status, setStatus] = useState<Status>("idle");
-  const [errorMsg, setErrorMsg] = useState<string>("");
-  const [errors, setErrors] = useState<FieldErrors>({});
+  const about = useSearchParams().get("about");
+  const topic = isTopic(about) ? about : "";
+  return <Form key={topic} topic={topic} />;
+}
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+function Form({ topic }: { topic: string }) {
+  const [values, setValues] = useState<Values>({ ...empty, topic });
+  const [errors, setErrors] = useState<Errors>({});
+  const [sending, setSending] = useState(false);
+  const [failure, setFailure] = useState("");
+  const [sent, setSent] = useState(false);
+  const form = useRef<HTMLFormElement>(null);
+  const done = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (sent) done.current?.focus();
+  }, [sent]);
+
+  const set = <K extends Key>(key: K, value: Values[K]) => {
+    setValues((current) => ({ ...current, [key]: value }));
+    setErrors((current) => ({ ...current, [key]: undefined }));
+  };
+
+  const repair = values.topic === "repair";
+  const label = isTopic(values.topic) ? TOPICS[values.topic].label : "";
+
+  async function onSubmit(event: FormEvent) {
     event.preventDefault();
+    if (sending) return;
 
-    const form = event.currentTarget;
-    const data = new FormData(form);
-
-    // Validate before submitting — invalid input is never sent to the API.
-    const next: FieldErrors = {};
-    const name = String(data.get("name") ?? "");
-    const email = String(data.get("email") ?? "");
-    const enquiryType = String(data.get("enquiryType") ?? "");
-    const message = String(data.get("message") ?? "");
-
-    if (!name.trim()) next.name = "Please enter your name.";
-    if (!EMAIL_RE.test(email.trim())) next.email = "Please enter a valid email address.";
-    if (!enquiryType.trim()) next.enquiryType = "Please choose an enquiry type.";
-    if (message.trim().length < 10) next.message = "Please add a bit more detail to your message.";
-
-    if (Object.keys(next).length > 0) {
-      setErrors(next);
-      setErrorMsg("");
-
-      // Move focus to the first invalid field so keyboard and screen-reader
-      // users land on what to fix.
-      const order = ["name", "email", "enquiryType", "message"];
-      const firstError = order.find((key) => next[key as keyof FieldErrors]);
-      if (firstError) {
-        form.querySelector<HTMLElement>(`#${firstError}`)?.focus();
-      }
+    const found = check(values);
+    const first = Object.keys(found)[0];
+    if (first) {
+      setErrors(found);
+      form.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
 
-    setErrors({});
-    setStatus("submitting");
-    setErrorMsg("");
-
-    const body = {
-      name: String(data.get("name") ?? ""),
-      email: String(data.get("email") ?? ""),
-      phone: String(data.get("phone") ?? ""),
-      enquiryType: String(data.get("enquiryType") ?? ""),
-      message: String(data.get("message") ?? ""),
-      website: String(data.get("website") ?? ""),
-    };
-
+    setSending(true);
+    setFailure("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
+        body: JSON.stringify({
+          name: values.name,
+          email: values.email,
+          phone: values.phone,
+          enquiryType: label,
+          property: repair ? values.property : "",
+          message: values.message,
+          website: values.website,
+        }),
       });
-
-      const json = await res.json().catch(() => null);
-
       if (res.ok) {
-        setStatus("success");
-        form.reset();
+        trackGenerateLead("contact_form");
+        setSent(true);
       } else {
-        setErrorMsg(
-          json?.error ??
-            "We couldn't send your message. Please try again or email us directly.",
-        );
-        setStatus("error");
+        const json = await res.json().catch(() => null);
+        setFailure(json?.error ?? "Your message did not go through.");
       }
     } catch {
-      setErrorMsg(
-        "Network error. Please check your connection or email us directly at info@erga.co.za.",
-      );
-      setStatus("error");
+      setFailure("Your message did not go through. Check your connection and try again.");
+    } finally {
+      setSending(false);
     }
   }
 
-  if (status === "success") {
+  if (sent) {
     return (
-      <div className="border border-gold/40 p-8 text-center bg-white">
-        <h3 className="text-2xl text-navy mb-3">Thank you</h3>
-        <p className="text-navy/80">
-          Your message has been sent. We&apos;ll be in touch shortly.
+      <div className="grid justify-items-start gap-5">
+        <h2 ref={done} tabIndex={-1} className="display-lg outline-none">We have your message</h2>
+        <p className="lead">
+          We reply within one business day, to {values.email.trim()}.
         </p>
       </div>
     );
   }
 
+  const asMessage = [
+    "Hi Erga.",
+    label && `${label}.`,
+    repair && values.property.trim() && `Address: ${values.property.trim()}.`,
+    values.message.trim(),
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate data-clarity-mask="true">
-      {/* Honeypot: visually hidden, dropped server-side when filled */}
-      <div aria-hidden="true" style={{ position: "absolute", left: "-9999px", height: 0, overflow: "hidden" }}>
+    <form ref={form} onSubmit={onSubmit} noValidate data-clarity-mask="true" className="grid gap-8">
+      <h2 className="display-lg">Send a message</h2>
+
+      {/* Hidden from people. A filled value marks the sender as a robot. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 overflow-hidden">
         <label htmlFor="website">Website</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <input id="website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={(e) => set("website", e.target.value)} />
       </div>
 
-      <Field label="Name" name="name" type="text" required error={errors.name} />
-      <Field label="Email" name="email" type="email" required error={errors.email} />
-      <Field label="Phone (optional)" name="phone" type="tel" />
+      <Choices
+        legend="What is it about?"
+        name="topic"
+        value={values.topic}
+        error={errors.topic}
+        onChange={(value) => set("topic", value)}
+        options={Object.entries(TOPICS).map(([value, topic]) => ({ value, ...topic }))}
+      />
 
-      <div>
-        <label
-          htmlFor="enquiryType"
-          className="block text-sm tracking-widest uppercase text-navy mb-2"
-        >
-          Enquiry Type
-        </label>
-        <select
-          id="enquiryType"
-          name="enquiryType"
-          required
-          defaultValue=""
-          aria-describedby={errors.enquiryType ? "enquiryType-error" : undefined}
-          aria-invalid={Boolean(errors.enquiryType) || undefined}
-          className={`w-full border px-4 py-3 bg-white text-navy focus:outline-none focus:border-gold ${errors.enquiryType ? "border-red-700" : "border-navy/20"}`}
-        >
-          <option value="" disabled>
-            Select one
-          </option>
-          <option value="General">General</option>
-          <option value="Electrical Services">Electrical Services</option>
-          <option value="Tenant Enquiry">Tenant Enquiry</option>
-          {OWNER_SERVICES_OPEN && <option value="Managing Agent">Managing Agent</option>}
-          <option value="Other">Other</option>
-        </select>
-        <FieldError id="enquiryType-error" message={errors.enquiryType} />
-      </div>
-
-      <div>
-        <label
-          htmlFor="message"
-          className="block text-sm tracking-widest uppercase text-navy mb-2"
-        >
-          Message
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          rows={5}
-          required
-          aria-describedby={errors.message ? "message-error" : undefined}
-          aria-invalid={Boolean(errors.message) || undefined}
-          className={`w-full border px-4 py-3 bg-white text-navy focus:outline-none focus:border-gold ${errors.message ? "border-red-700" : "border-navy/20"}`}
-        />
-        <FieldError id="message-error" message={errors.message} />
-      </div>
-
-      {status === "error" && (
-        <p className="text-red-700 text-sm" role="alert">
-          {errorMsg}
+      {values.topic === "electrical" && (
+        <p className="border-l-2 border-gold-light pl-4 text-soft">
+          Ready for a visit? <Link href="/book" className="text-link">Book a callout</Link> instead, and you get a reference number.
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={status === "submitting"}
-        className="w-full md:w-auto inline-flex items-center justify-center bg-navy text-white px-8 py-3 text-sm tracking-widest uppercase hover:bg-gold disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+      {repair && (
+        <>
+          <p className="border-l-2 border-gold-light pl-4 text-soft">
+            Burning smell, sparks or shocks?{" "}
+            <Link href="/electrical/emergency" className="text-link">Make it safe first</Link>.
+          </p>
+          <Field id="property" label="Address of the property" hint="Include the unit number, if there is one." error={errors.property}>
+            {(props) => (
+              <input {...props} name="property" type="text" autoComplete="street-address" maxLength={200} value={values.property} onChange={(e) => set("property", e.target.value)} className="field" />
+            )}
+          </Field>
+        </>
+      )}
+
+      <Field
+        id="message"
+        label={repair ? "What is wrong, and since when?" : "Your message"}
+        hint={values.topic === "lease" ? "Please leave out identity, bank and card numbers." : undefined}
+        error={errors.message}
       >
-        {status === "submitting" ? "Sending…" : "Send Message"}
+        {(props) => (
+          <textarea {...props} name="message" rows={6} maxLength={2000} value={values.message} onChange={(e) => set("message", e.target.value)} className="field" />
+        )}
+      </Field>
+
+      <Field id="name" label="Name" error={errors.name}>
+        {(props) => (
+          <input {...props} name="name" type="text" autoComplete="name" maxLength={100} value={values.name} onChange={(e) => set("name", e.target.value)} className="field" />
+        )}
+      </Field>
+      <Field id="email" label="Email" error={errors.email}>
+        {(props) => (
+          <input {...props} name="email" type="email" autoComplete="email" maxLength={254} value={values.email} onChange={(e) => set("email", e.target.value)} className="field" />
+        )}
+      </Field>
+      <Field id="phone" label="Phone number (optional)">
+        {(props) => (
+          <input {...props} name="phone" type="tel" autoComplete="tel" maxLength={30} value={values.phone} onChange={(e) => set("phone", e.target.value)} className="field" />
+        )}
+      </Field>
+
+      <p className="text-[15px] text-soft">
+        We use these details to answer you. See the{" "}
+        <Link href="/privacy" target="_blank" className="text-link">privacy page</Link>.
+      </p>
+
+      <div role="alert">
+        {failure && (
+          <div className="grid justify-items-start gap-2 border-l-4 border-red-700 bg-red-50 p-5">
+            <p className="font-semibold text-red-800">{failure}</p>
+            <p>
+              Your message is still here. You can also{" "}
+              <a href={whatsappLink(asMessage)} target="_blank" rel="noopener noreferrer" className="text-link">
+                send it on WhatsApp
+              </a>{" "}
+              or email <a href={mailLink} className="text-link">{SITE.email}</a>.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <button type="submit" disabled={sending} className="btn btn-navy justify-self-stretch disabled:opacity-60 sm:justify-self-start">
+        {sending ? "Sending" : "Send message"}
       </button>
     </form>
-  );
-}
-
-function Field({
-  label,
-  name,
-  type,
-  required,
-  error,
-}: {
-  label: string;
-  name: string;
-  type: string;
-  required?: boolean;
-  error?: string;
-}) {
-  return (
-    <div>
-      <label
-        htmlFor={name}
-        className="block text-sm tracking-widest uppercase text-navy mb-2"
-      >
-        {label}
-      </label>
-      <input
-        id={name}
-        name={name}
-        type={type}
-        required={required}
-        aria-describedby={error ? `${name}-error` : undefined}
-        aria-invalid={Boolean(error) || undefined}
-        className={`w-full border px-4 py-3 bg-white text-navy focus:outline-none focus:border-gold ${error ? "border-red-700" : "border-navy/20"}`}
-      />
-      <FieldError id={`${name}-error`} message={error} />
-    </div>
   );
 }
