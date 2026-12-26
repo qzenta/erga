@@ -1,11 +1,22 @@
 import type { ReactNode } from "react";
 import PageBanner from "@/components/PageBanner";
+import type { BannerKey } from "@/lib/banners";
 
 /* The layout of the privacy, terms and cookie pages. */
-export function LegalPage({ title, updated, children }: { title: string; updated: string; children: ReactNode }) {
+export function LegalPage({
+  title,
+  picture,
+  updated,
+  children,
+}: {
+  title: string;
+  picture: BannerKey;
+  updated: string;
+  children: ReactNode;
+}) {
   return (
     <>
-      <PageBanner title={title} subtitle={`Last updated: ${updated}`} breadcrumbs={[{ label: title }]} />
+      <PageBanner title={title} picture={picture} low subtitle={`Last updated: ${updated}`} breadcrumbs={[{ label: title }]} />
       <section className="band bg-white">
         <div className="wrap">
           <div className="grid max-w-[760px] gap-12">{children}</div>

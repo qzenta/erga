@@ -1,25 +1,47 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import StructuredData from "@/components/StructuredData";
+import { BANNERS, type BannerKey } from "@/lib/banners";
 import { breadcrumbData } from "@/lib/seo";
 
 type Crumb = { label: string; href?: string };
 
 type Props = {
   title: string;
-  subtitle?: string;
+  /** Which picture, from lib/banners.ts */
+  picture: BannerKey;
+  subtitle?: ReactNode;
   breadcrumbs?: Crumb[];
+  /** Lower, for pages where the content should start soon */
+  low?: boolean;
+  /** Fills the space down to the footer, for pages with nothing below */
+  fill?: boolean;
   /** Buttons under the subtitle */
   children?: ReactNode;
 };
 
-/* One heading for every inner page: flat navy, serif title, no stock photo. */
-export default function PageBanner({ title, subtitle, breadcrumbs, children }: Props) {
+/* The top of every inner page: the title on navy, and a picture of its own
+   above it on a phone or beside it on a wider screen. The text never lies on
+   the picture, so it stays readable whatever the picture shows. */
+export default function PageBanner({ title, picture, subtitle, breadcrumbs, low, fill, children }: Props) {
+  const { src, alt, position } = BANNERS[picture];
   return (
-    <div className="bg-navy pt-[72px] text-white">
-      <div className="wrap pb-14 pt-10 md:pb-20 md:pt-16">
+    <div className={`page-banner${low ? " page-banner-low" : ""}${fill ? " flex-1" : ""}`}>
+      <div className="page-banner-photo">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          priority
+          sizes="(max-width: 899px) 100vw, 50vw"
+          className="object-cover"
+          style={{ objectPosition: position }}
+        />
+      </div>
+      <div className="wrap page-banner-text">
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-7">
+          <nav aria-label="Breadcrumb">
             <StructuredData data={breadcrumbData(breadcrumbs)} />
             <ol className="flex flex-wrap items-center gap-2 text-[15px] text-mist-on-navy">
               <li>
@@ -38,9 +60,9 @@ export default function PageBanner({ title, subtitle, breadcrumbs, children }: P
             </ol>
           </nav>
         )}
-        <h1 className="display-xl max-w-[16ch]">{title}</h1>
-        {subtitle && <p className="lead mt-5 text-mist-on-navy">{subtitle}</p>}
-        {children && <div className="mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
+        <h1 className="page-banner-title">{title}</h1>
+        {subtitle && <p className="lead text-mist-on-navy">{subtitle}</p>}
+        {children && <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{children}</div>}
       </div>
     </div>
   );

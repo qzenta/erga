@@ -7,11 +7,12 @@ export const metadata = pageMeta({
   description:
     "How Erga collects, uses and protects your personal information under South Africa's Protection of Personal Information Act (POPIA).",
   path: "/privacy",
+  picture: "privacy",
 });
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="26 December 2026">
+    <LegalPage picture="privacy" title="Privacy Policy" updated="26 December 2026">
       <Block title="Introduction">
         Erga Concepts (Pty) Ltd, trading as Erga Properties (&ldquo;we&rdquo;,
         &ldquo;us&rdquo;, &ldquo;our&rdquo;), is committed to protecting

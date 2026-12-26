@@ -7,7 +7,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import MobileActionBar from "@/components/MobileActionBar";
 import AnalyticsConsent from "@/components/AnalyticsConsent";
 import StructuredData from "@/components/StructuredData";
-import { BASE, businessData } from "@/lib/seo";
+import { BASE, siteData } from "@/lib/seo";
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
@@ -33,11 +33,11 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="en"
+      lang="en-ZA"
       className={`${dmSans.variable} ${cormorant.variable} h-full antialiased`}
     >
       <head>
-        <StructuredData data={businessData} />
+        <StructuredData data={siteData} />
       </head>
       <body className="min-h-full flex flex-col bg-white text-navy pb-[calc(56px+env(safe-area-inset-bottom))] md:pb-0">
         <a href="#main" className="skip-link">Skip to the content</a>

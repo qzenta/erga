@@ -9,6 +9,7 @@ export const metadata = pageMeta({
   description:
     "Answers about booking an electrician, the callout fee, electrical compliance certificates and renting through Erga.",
   path: "/faqs",
+  picture: "faqs",
 });
 
 export default function FAQsPage() {
@@ -16,6 +17,7 @@ export default function FAQsPage() {
     <>
       <PageBanner
         title="Common questions"
+        picture="faqs"
         subtitle="Booking, the callout fee, certificates and renting."
         breadcrumbs={[{ label: "Common questions" }]}
       />

@@ -11,6 +11,7 @@ export const metadata = pageMeta({
   description:
     "Reach Erga in Alberton by WhatsApp, email or this form. For electrical work, and for people who rent through Erga. We reply within one business day.",
   path: "/contact",
+  picture: "contact",
 });
 
 const aside = "mb-2 !font-sans text-[18px] !tracking-normal text-navy";
@@ -20,6 +21,7 @@ export default function ContactPage() {
     <>
       <PageBanner
         title="Contact us"
+        picture="contact"
         subtitle="By WhatsApp, by email or with the form below. We reply within one business day."
         breadcrumbs={[{ label: "Contact" }]}
       >

@@ -10,12 +10,13 @@ export const metadata = pageMeta({
   description:
     "Book an Erga electrician in Alberton or elsewhere in Gauteng. Four short steps, and a reply within one business day.",
   path: "/book",
+  picture: "book",
 });
 
 export default function BookPage() {
   return (
     <>
-      <PageBanner title="Book a callout" breadcrumbs={[{ label: "Book" }]} />
+      <PageBanner title="Book a callout" picture="book" low breadcrumbs={[{ label: "Book" }]} />
       <section className="band !pt-12 bg-white">
         <div className="wrap grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
           <div className="min-h-[600px] lg:min-h-[640px]">

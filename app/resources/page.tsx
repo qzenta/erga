@@ -8,6 +8,7 @@ export const metadata = pageMeta({
   description:
     "Electrical safety steps, how a compliance certificate works, property calculators, and printable guides for tenants in South Africa.",
   path: "/resources",
+  picture: "resources",
 });
 
 const electrical = [
@@ -42,6 +43,7 @@ export default function ResourcesPage() {
     <>
       <PageBanner
         title="Resources"
+        picture="resources"
         subtitle="Safety steps, calculators and guides you can print."
         breadcrumbs={[{ label: "Resources" }]}
       />

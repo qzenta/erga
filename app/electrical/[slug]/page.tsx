@@ -5,6 +5,7 @@ import PageBanner from "@/components/PageBanner";
 import QuestionList from "@/components/QuestionList";
 import StructuredData from "@/components/StructuredData";
 import TrackedLink from "@/components/TrackedLink";
+import { bannerFor } from "@/lib/banners";
 import { SERVICES, bookHref, serviceBySlug } from "@/lib/electrical";
 import { pageMeta, serviceData } from "@/lib/seo";
 import { whatsappLink } from "@/lib/site";
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${service.metaTitle} | Erga`,
     description: service.metaDescription,
     path: `/electrical/${service.slug}`,
+    picture: bannerFor(service.slug),
   });
 }
 
@@ -36,9 +38,10 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <StructuredData data={serviceData(service.name, service.metaDescription, `/electrical/${service.slug}`)} />
+      <StructuredData data={serviceData(service.name, service.metaDescription, `/electrical/${service.slug}`, bannerFor(service.slug))} />
       <PageBanner
         title={service.heading}
+        picture={bannerFor(service.slug)}
         subtitle={service.intro}
         breadcrumbs={[{ label: "Electrical", href: "/electrical" }, { label: service.name }]}
       >

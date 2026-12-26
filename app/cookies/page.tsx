@@ -6,11 +6,12 @@ export const metadata = pageMeta({
   description:
     "How Erga uses cookies and similar identifiers, including analytics from Google Analytics 4 and Microsoft Clarity.",
   path: "/cookies",
+  picture: "cookies",
 });
 
 export default function CookiesPage() {
   return (
-    <LegalPage title="Cookie Policy" updated="26 December 2026">
+    <LegalPage picture="cookies" title="Cookie Policy" updated="26 December 2026">
       <Block title="What Are Cookies">
         Cookies are small text files placed on your device when you
         visit a website. They are commonly used to make websites work,
