@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import RouteBoard from "@/components/RouteBoard";
 import TrackedLink from "@/components/TrackedLink";
+import { CALLOUT_FEE, SERVICES, bookHref } from "@/lib/electrical";
 import { OWNER_SERVICES_OPEN, SITE, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -16,26 +17,16 @@ export const metadata: Metadata = {
 /* ─── Copy ─────────────────────────────────────────────────────────────── */
 
 const certificateSteps = [
-  { title: "Inspect", body: "The installation is inspected and tested." },
+  { title: "Inspect", body: "A qualified, registered person inspects and tests the installation." },
   { title: "Quote", body: "Anything unsafe is listed with a price. No repair starts until you accept." },
-  { title: "Certify", body: "Once it passes, a registered person signs and issues your certificate." },
-];
-
-const services = [
-  { title: "Fault finding and repairs", body: "Tripping breakers, dead sockets and flickering lights, traced to the cause.", href: "/electrical#booking" },
-  { title: "Compliance certificates", body: "For property sales, transfers and insurance. We arrange it from inspection to certificate.", href: "#certificates" },
-  { title: "Distribution boards", body: "New boards, and upgrades of overloaded ones.", href: "/electrical#services" },
-  { title: "Rewiring", body: "Older homes and business premises, in full or in part.", href: "/electrical#services" },
-  { title: "Lights, plugs and switches", body: "New points, fittings, dimmers and ceiling fans.", href: "/electrical#services" },
-  { title: "Geysers and stoves", body: "Electrical connections for large appliances.", href: "/electrical#services" },
-  { title: "Surge protection", body: "Protection at the board for what is plugged in.", href: "/electrical#services" },
+  { title: "Certify", body: "Once it passes, a qualified, registered person issues your certificate." },
 ];
 
 const steps = [
   { title: "Book", body: "Tell us what is wrong and when suits you. We reply within one business day." },
   { title: "Look", body: "The electrician visits and inspects the job." },
   { title: "Quote", body: "You get an itemised price before any work starts." },
-  { title: "Decide", body: "Accept, and there is no separate callout fee. Decline, and you pay R450 for the visit." },
+  { title: "Decide", body: `Accept, and there is no separate callout fee. Decline, and you pay ${CALLOUT_FEE} for the visit.` },
 ];
 
 /* ─── Page ─────────────────────────────────────────────────────────────── */
@@ -53,7 +44,7 @@ export default function HomePage() {
             nothing begins until you say yes.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <TrackedLink href="/electrical#booking" event="click_book" location="home_hero" className="btn btn-gold">
+            <TrackedLink href={bookHref()} event="click_book" location="home_hero" className="btn btn-gold">
               Book a callout
             </TrackedLink>
             <TrackedLink href={whatsappLink()} event="click_whatsapp" location="home_hero" className="btn btn-line">
@@ -61,14 +52,14 @@ export default function HomePage() {
             </TrackedLink>
           </div>
           <p className="max-w-[52ch] border-t border-white/20 pt-5 text-mist-on-navy">
-            <strong className="font-semibold text-white">The callout fee is R450.</strong>{" "}
+            <strong className="font-semibold text-white">The callout fee is {CALLOUT_FEE}.</strong>{" "}
             You pay it only if you turn the quote down.
           </p>
         </div>
         <div className="home-hero-photo">
           <Image
             src="/images/electrical/electrician-ladder.jpg"
-            alt="Amos, Erga's electrician, connecting cables in a distribution board"
+            alt="An electrician connecting cables in an open distribution board"
             fill
             priority
             sizes="(max-width: 899px) 100vw, 44vw"
@@ -81,16 +72,19 @@ export default function HomePage() {
 
       <section id="certificates" className="band run bg-white">
         <div className="wrap split">
-          <div className="grid justify-items-start gap-6">
+          <div className="grid content-start justify-items-start gap-6">
             <h2 className="display-lg run-tap">Selling? Start with the certificate</h2>
             <p className="lead">
               When a property changes owners, its electrical Certificate of
               Compliance may not be older than two years. Leave it late and it
               can hold up the sale.
             </p>
-            <TrackedLink href="/electrical#booking" event="click_book" location="home_certificate" className="btn btn-navy">
+            <TrackedLink href={bookHref("certificate")} event="click_book" location="home_certificate" className="btn btn-navy">
               Request a certificate
             </TrackedLink>
+            <Link href="/electrical/coc" className="text-link">
+              How the certificate works
+            </Link>
           </div>
           <StepList items={certificateSteps} />
         </div>
@@ -104,7 +98,7 @@ export default function HomePage() {
             everyone away. For a fire or an injury, call 112 from a cellphone
             first.
           </p>
-          <TrackedLink href="/electrical#booking" event="click_book" location="home_emergency" className="btn btn-navy justify-self-start">
+          <TrackedLink href={bookHref("emergency")} event="click_book" location="home_emergency" className="btn btn-navy justify-self-start">
             Report an emergency
           </TrackedLink>
         </div>
@@ -115,11 +109,11 @@ export default function HomePage() {
           <h2 className="display-lg run-tap">What we do</h2>
           <div className="mt-10 grid gap-10 lg:mt-16 lg:grid-cols-[1.45fr_1fr] lg:gap-20">
             <ul className="order-2 lg:order-1">
-              {services.map((service) => (
-                <li key={service.title} className="border-t border-line-strong last:border-b">
-                  <Link href={service.href} className="index-row">
-                    <span className="display-sm">{service.title}</span>
-                    <span className="text-soft">{service.body}</span>
+              {SERVICES.map((service) => (
+                <li key={service.slug} className="border-t border-line-strong last:border-b">
+                  <Link href={`/electrical/${service.slug}`} className="index-row">
+                    <span className="display-sm">{service.name}</span>
+                    <span className="text-soft">{service.summary}</span>
                   </Link>
                 </li>
               ))}
@@ -128,7 +122,7 @@ export default function HomePage() {
               <div className="relative aspect-[4/3] w-full lg:aspect-auto lg:min-h-[480px] lg:flex-1">
                 <Image
                   src="/images/electrical/electrician-seated.jpg"
-                  alt="Erga's electrician beside an open cable cabinet, joining cables"
+                  alt="An electrician beside an open cable cabinet, joining cables"
                   fill
                   sizes="(max-width: 1023px) 100vw, 36vw"
                   className="object-cover object-[50%_38%]"
@@ -221,8 +215,8 @@ export default function HomePage() {
           <dl className="mt-11 grid gap-8 md:grid-cols-3">
             {[
               ["The company", `${SITE.legalName}, incorporated in 2015 and based in Alberton.`],
-              ["Your electrician", "Amos. He looks at the job himself before you get a price."],
-              ["Your certificate", "Signed and issued by a registered person, after inspection and testing."],
+              ["Your price", "Given in writing after a visit to look at the job, and before any work starts."],
+              ["Your certificate", "Inspected, tested and issued by a qualified, registered person."],
             ].map(([term, detail]) => (
               <div key={term} className="border-t border-white/25 pt-5">
                 <dt className="font-semibold">{term}</dt>

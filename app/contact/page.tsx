@@ -46,7 +46,7 @@ export default function ContactPage() {
                   minutes.
                 </p>
               </div>
-              <Button href="/electrical#booking" variant="primary">
+              <Button href="/book" variant="primary">
                 Book a Callout
               </Button>
             </Card>

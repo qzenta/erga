@@ -8,10 +8,10 @@ const columns = [
   {
     title: "Electrical",
     links: [
-      { href: "/electrical#booking", label: "Book a callout" },
-      { href: "/#certificates", label: "Compliance certificates" },
-      { href: "/#emergency", label: "Emergencies" },
-      { href: "/electrical#services", label: "All services" },
+      { href: "/book", label: "Book a callout" },
+      { href: "/electrical/coc", label: "Compliance certificates" },
+      { href: "/electrical/emergency", label: "Emergencies" },
+      { href: "/electrical", label: "All services" },
     ],
   },
   {
@@ -85,7 +85,7 @@ export default function Footer() {
             {legalLinks.map((item) => (
               <Link key={item.href} href={item.href} className={link}>{item.label}</Link>
             ))}
-            <CookieChoicesButton className={link} />
+            <CookieChoicesButton className={`${link} text-[15px]`} />
           </nav>
           <a href="https://qzenta.com" target="_blank" rel="noopener noreferrer" className={link}>
             Powered by Qzenta

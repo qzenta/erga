@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 
 type Crumb = { label: string; href?: string };
@@ -6,10 +7,12 @@ type Props = {
   title: string;
   subtitle?: string;
   breadcrumbs?: Crumb[];
+  /** Buttons under the subtitle */
+  children?: ReactNode;
 };
 
 /* One heading for every inner page: flat navy, serif title, no stock photo. */
-export default function PageBanner({ title, subtitle, breadcrumbs }: Props) {
+export default function PageBanner({ title, subtitle, breadcrumbs, children }: Props) {
   return (
     <div className="bg-navy pt-[72px] text-white">
       <div className="wrap pb-14 pt-10 md:pb-20 md:pt-16">
@@ -34,6 +37,7 @@ export default function PageBanner({ title, subtitle, breadcrumbs }: Props) {
         )}
         <h1 className="display-xl max-w-[16ch]">{title}</h1>
         {subtitle && <p className="lead mt-5 text-mist-on-navy">{subtitle}</p>}
+        {children && <div className="mt-8 flex flex-col gap-3 sm:flex-row">{children}</div>}
       </div>
     </div>
   );

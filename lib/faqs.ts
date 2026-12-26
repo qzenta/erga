@@ -5,7 +5,7 @@ type Faq = { q: string; a: string };
 const always: Faq[] = [
   {
     q: "How do I book an electrician?",
-    a: "Use the booking form on the electrical page or send us a WhatsApp message. We confirm a time within one business day. If it is urgent, say so.",
+    a: "Use the booking page or send us a WhatsApp message. We confirm a time within one business day. If it is urgent, say so.",
   },
   {
     q: "What does a callout cost?",
@@ -13,7 +13,7 @@ const always: Faq[] = [
   },
   {
     q: "Can you arrange a Certificate of Compliance?",
-    a: "Yes. We arrange the inspection and any repairs you approve, and a registered person issues the certificate once the installation passes.",
+    a: "Yes. We arrange it from start to finish. A qualified, registered person inspects and tests the installation, and issues the certificate once it passes. Repairs are quoted first and need your approval.",
   },
   {
     q: "I rent through Erga. How do I report a repair?",

@@ -12,7 +12,7 @@ const needs = [
   {
     title: "Something electrical",
     body: "Sparks, a burning smell or shocks: switch off at the main board if you can reach it safely, keep away, then book and say it is an emergency.",
-    href: "/electrical#booking",
+    href: "/book",
     cta: "Book an electrician",
   },
   {

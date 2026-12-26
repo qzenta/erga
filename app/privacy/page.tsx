@@ -39,8 +39,8 @@ export default function PrivacyPage() {
                 <li>The content of your message</li>
               </ul>
               When you book an electrical callout we collect your name, phone
-              number, address or suburb, a description of the problem, your
-              preferred time, optionally your email address, and a record of
+              number, suburb, a description of the job, the kind of property, your
+              part in it, your preferred time, optionally your email address, and a record of
               your consent (timestamp and IP address).
               If you accept analytics, Google Analytics 4 and Microsoft
               Clarity collect website usage and device information, and
