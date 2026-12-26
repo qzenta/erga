@@ -55,18 +55,15 @@ export default function AboutPage() {
               </p>
             )}
           </div>
-          <figure>
-            <div className="relative aspect-square w-full">
-              <Image
-                src="/images/electrical/electrician-standing.jpg"
-                alt="An electrician at an open supply cabinet, with a hand on the main breaker"
-                fill
-                sizes="(max-width: 899px) 100vw, 44vw"
-                className="object-cover object-[50%_12%]"
-              />
-            </div>
-            <figcaption className="pt-3 text-[15px] text-soft">Working at a main supply cabinet</figcaption>
-          </figure>
+          <div className="relative aspect-[5/4] w-full">
+            <Image
+              src="/images/drawings/price-tag.jpg"
+              alt="Drawing of a price tag hanging from a gold cable, beside a plug"
+              fill
+              sizes="(max-width: 899px) 100vw, 44vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </section>
 
