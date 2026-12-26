@@ -6,6 +6,10 @@ export const SITE = {
   whatsappNumber: "27650775630",
 } as const;
 
+/* The person who handles privacy requests. The privacy page names them once this
+   is filled in, and says nothing while it is empty. */
+export const INFORMATION_OFFICER: string = "Daniel Amoah";
+
 /* Letting, rental management and rent collection for property owners.
    Off until Erga Concepts (Pty) Ltd holds a Fidelity Fund Certificate from the
    Property Practitioners Regulatory Authority. Setting this to true brings back

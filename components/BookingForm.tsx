@@ -72,7 +72,13 @@ export default function BookingForm() {
   return <Steps key={job ?? "none"} job={job} />;
 }
 
-function Steps({ job }: { job?: JobKey }) {
+/* What the page shows until the browser has read the address. It holds the space,
+   so that nothing jumps, and it can't be sent yet. */
+export function BookingFormWaiting() {
+  return <Steps waiting />;
+}
+
+function Steps({ job, waiting = false }: { job?: JobKey; waiting?: boolean }) {
   const [step, setStep] = useState(job ? 1 : 0);
   const [values, setValues] = useState<Values>({ ...empty, job: job ?? "" });
   const [errors, setErrors] = useState<Errors>({});
@@ -365,7 +371,7 @@ function Steps({ job }: { job?: JobKey }) {
             Back
           </button>
         )}
-        <button type="submit" disabled={sending} className="btn btn-navy disabled:opacity-60">
+        <button type="submit" disabled={sending || waiting} className={`btn btn-navy ${sending ? "opacity-60" : ""}`}>
           {step < STEPS.length - 1 ? "Continue" : sending ? "Sending" : "Send my booking"}
         </button>
       </div>

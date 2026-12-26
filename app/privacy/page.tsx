@@ -1,5 +1,6 @@
 import { Block, LegalPage } from "@/components/Legal";
 import { pageMeta } from "@/lib/seo";
+import { INFORMATION_OFFICER } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Privacy Policy | Erga",
@@ -81,6 +82,7 @@ export default function PrivacyPage() {
         <a href="mailto:info@erga.co.za" className="text-link">
           info@erga.co.za
         </a>.
+        {INFORMATION_OFFICER && ` Our Information Officer is ${INFORMATION_OFFICER}.`}
       </Block>
 
       <Block title="Third-Party Services">

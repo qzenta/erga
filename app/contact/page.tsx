@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import ContactForm from "@/components/ContactForm";
+import ContactForm, { ContactFormWaiting } from "@/components/ContactForm";
 import PageBanner from "@/components/PageBanner";
 import TrackedLink from "@/components/TrackedLink";
 import { bookHref } from "@/lib/electrical";
@@ -34,7 +34,7 @@ export default function ContactPage() {
       <section className="band bg-white">
         <div className="wrap grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
           <div className="lg:min-h-[900px]">
-            <Suspense fallback={null}>
+            <Suspense fallback={<ContactFormWaiting />}>
               <ContactForm />
             </Suspense>
             <noscript>
