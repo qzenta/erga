@@ -35,7 +35,8 @@ export default function PrivacyPage() {
                 <li>Your name</li>
                 <li>Your email address</li>
                 <li>Your phone number (optional)</li>
-                <li>The enquiry type you select</li>
+                <li>What your message is about</li>
+                <li>The address of the property, if you report a repair</li>
                 <li>The content of your message</li>
               </ul>
               When you book an electrical callout we collect your name, phone

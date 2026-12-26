@@ -1,150 +1,109 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import PageBanner from "@/components/PageBanner";
+import TrackedLink from "@/components/TrackedLink";
+import { CALLOUT_FEE, bookHref } from "@/lib/electrical";
+import { OWNER_SERVICES_OPEN, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "About Us | Erga Properties Alberton" },
+  title: { absolute: "About Erga | Electrical Services in Alberton" },
   description:
-    "Erga Concepts (Pty) Ltd, trading as Erga Properties, was registered in 2015. Electrical services for homes and businesses, based in Alberton.",
+    "Erga Concepts (Pty) Ltd, trading as Erga Properties, was incorporated in 2015. Electrical services for homes and businesses, based in Alberton.",
+  alternates: { canonical: "/about" },
 };
+
+const promises = [
+  { title: "A visit before a price", body: "The electrician sees the job first, so the quote is for your job and not a guess." },
+  { title: "The price in writing", body: "You see each item and what it costs. Nothing starts until you accept." },
+  { title: "The fee up front", body: `The callout fee is ${CALLOUT_FEE}, and you pay it only if you decline the quote.` },
+  { title: "Certificates from the right person", body: "We arrange the certificate. A qualified, registered person inspects, tests and issues it." },
+];
+
+const details = [
+  ["Registered name", SITE.legalName],
+  ["Trading as", SITE.tradingAs],
+  ["Incorporated", "2015"],
+  ["Based in", "Alberton, Gauteng, by appointment"],
+  ["Hours", "Monday to Friday, 08:00 to 17:00"],
+];
 
 export default function AboutPage() {
   return (
     <>
       <PageBanner
         title="About Erga"
-        subtitle="Electrical work for homes and businesses, based in Alberton and serving Gauteng."
-        breadcrumbs={[{ label: "About Us" }]}
+        subtitle="An electrical services company in Alberton, working for homes and businesses across Gauteng."
+        breadcrumbs={[{ label: "About" }]}
       />
 
-      {/* Electrical + property intro — uses only home-page wording */}
-      <section className="bg-cream border-b border-line">
-        <div className="mx-auto max-w-3xl px-6 py-10">
-          <p className="text-navy/80 leading-relaxed text-16 text-center">
-            Erga is an electrical services company in Alberton. We inspect on
-            site, quote before we start, and arrange compliance certificates
-            through a qualified, registered person.
-          </p>
-        </div>
-      </section>
-
-      {/* Who we are */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-16 grid gap-12 md:grid-cols-2 items-center">
-          <div>
-            <p className="text-gold text-[12px] tracking-[0.2em] uppercase font-medium mb-3">The company</p>
-            <h2 className="text-[32px] text-navy font-bold mb-5 leading-tight">
-              Built on discipline, trust, and results
-            </h2>
-            <div className="w-10 h-0.5 bg-gold mb-6" />
-            <p className="text-navy/70 leading-relaxed mb-5">
-              Erga Concepts (Pty) Ltd was incorporated in 2015 and trades as Erga Properties. Based in Alberton, we work for homes and businesses across Gauteng.
+      <section className="band run bg-white">
+        <div className="wrap split items-start">
+          <div className="grid content-start gap-6">
+            <h2 className="display-lg run-tap">You know the price before we start</h2>
+            <p className="lead">
+              People worry about two things when they call an electrician: what
+              it will cost, and whether the work is safe. We answer the first in
+              writing before anything starts, and the second with testing.
             </p>
-            <p className="text-navy/65 leading-relaxed mb-8">
-              We keep it simple: look at the job first, put the price in writing, and start only when you say yes.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 text-[13px] font-medium text-navy hover:text-gold transition-colors group"
-            >
-              Contact us today
-              <svg className="group-hover:translate-x-1 transition-transform" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </Link>
+            {!OWNER_SERVICES_OPEN && (
+              <p className="max-w-[56ch] text-soft">
+                Some people know us because they rent through Erga. They have{" "}
+                <Link href="/services" className="text-link">a page of their own</Link>.
+              </p>
+            )}
           </div>
-          {/* Text-only right column — the stock "team meeting" photo was removed.
-              The 2015 badge is an existing timeline claim, kept as text. */}
-          <div className="relative">
-            <div className="inline-block border border-line bg-cream px-6 py-5">
-              <p className="font-serif text-[36px] leading-none text-gold-deep">2015</p>
-              <p className="text-navy/60 text-[12px] mt-1">Est. Alberton, Gauteng</p>
+          <figure>
+            <div className="relative aspect-square w-full">
+              <Image
+                src="/images/electrical/electrician-standing.jpg"
+                alt="An electrician at an open supply cabinet, with a hand on the main breaker"
+                fill
+                sizes="(max-width: 899px) 100vw, 44vw"
+                className="object-cover object-[50%_12%]"
+              />
             </div>
-          </div>
+            <figcaption className="pt-3 text-[15px] text-soft">Working at a main supply cabinet</figcaption>
+          </figure>
         </div>
       </section>
 
-      {/* Journey */}
-      <section className="bg-[#F8F8F6] border-t border-line">
-        <div className="mx-auto max-w-5xl px-6 py-16">
-          <div className="text-center mb-12">
-            <p className="text-gold text-[12px] tracking-[0.2em] uppercase font-medium mb-2">Our story</p>
-            <h2 className="text-[32px] text-navy font-bold">Our journey</h2>
-          </div>
-          <div className="relative">
-            <div className="absolute left-6 top-0 bottom-0 w-px bg-gold/30 md:left-1/2" aria-hidden="true" />
-            <ol className="space-y-10">
-              {timelineEvents.map((event, i) => (
-                <li key={i} className={`relative flex gap-6 md:gap-0 ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
-                  <div className={`flex-1 pb-2 ${i % 2 === 0 ? "md:text-right md:pr-14 pl-14 md:pl-0" : "md:text-left md:pl-14 pl-14"}`}>
-                    <span className="text-gold text-[12px] tracking-widest uppercase font-medium">{event.year}</span>
-                    <p className="text-navy/70 leading-relaxed mt-1 text-[14px]">{event.label}</p>
-                  </div>
-                  <div className="absolute left-[18px] md:left-1/2 top-1 md:-translate-x-1/2 w-4 h-4 rounded-full bg-gold border-2 border-white shadow-sm z-10" />
-                  <div className="hidden md:block flex-1" />
-                </li>
-              ))}
-            </ol>
-          </div>
+      <section className="band run bg-mist">
+        <div className="wrap split">
+          <h2 className="display-lg run-tap">What you can hold us to</h2>
+          <ul className="border-b border-line-strong">
+            {promises.map((item) => (
+              <li key={item.title} className="grid gap-1.5 border-t border-line-strong py-6">
+                <h3 className="text-[19px]">{item.title}</h3>
+                <p className="text-soft">{item.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Our approach */}
-      <section className="bg-white border-t border-line">
-        <div className="mx-auto max-w-6xl px-6 py-16">
-          <div className="text-center mb-12">
-            <p className="text-gold text-[12px] tracking-[0.2em] uppercase font-medium mb-2">How we work</p>
-            <h2 className="text-[32px] text-navy font-bold">Our approach</h2>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-            {[
-              {
-                icon: <AccountabilityIcon />,
-                title: "Accountability",
-                body: "You hear what was found, what needs doing and what it costs, in writing.",
-              },
-              {
-                icon: <TransparencyIcon />,
-                title: "Transparency",
-                body: "The callout fee is stated before you book, and no work starts until you accept the quote.",
-              },
-              {
-                icon: <ExcellenceIcon />,
-                title: "Care",
-                body: "Work is tested before it is handed over, and the site is left tidy.",
-              },
-            ].map((pillar) => (
-              <div key={pillar.title} className="border border-line overflow-hidden">
-                <div className="bg-navy flex items-center justify-center py-8">
-                  {pillar.icon}
-                </div>
-                <div className="p-6 text-center">
-                  <h3 className="font-semibold text-navy text-[17px] mb-3">{pillar.title}</h3>
-                  <p className="text-navy/60 text-[13px] leading-relaxed">{pillar.body}</p>
-                </div>
+      <section className="band run bg-white">
+        <div className="wrap split">
+          <h2 className="display-lg run-tap">Company details</h2>
+          <dl className="border-b border-line-strong">
+            {details.map(([term, detail]) => (
+              <div key={term} className="grid gap-1 border-t border-line-strong py-5 sm:grid-cols-[200px_1fr] sm:gap-5">
+                <dt className="font-semibold">{term}</dt>
+                <dd className="text-soft">{detail}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
 
+      <section className="band bg-navy text-white">
+        <div className="wrap grid justify-items-start gap-7">
+          <h2 className="display-lg">Tell us about the job</h2>
+          <TrackedLink href={bookHref()} event="click_book" location="about_final_cta" className="btn btn-gold">
+            Book a callout
+          </TrackedLink>
+        </div>
+      </section>
     </>
   );
-}
-
-const timelineEvents = [
-  { year: "2015", label: "Erga Concepts (Pty) Ltd incorporated in Alberton, Gauteng." },
-  { year: "2016–2025", label: "Strategic holding period — building expertise, partnerships, and infrastructure." },
-  { year: "May 2026", label: "Erga Properties formally active. Website launched." },
-];
-
-function AccountabilityIcon() {
-  return <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z" strokeLinejoin="round" /><path d="m9 12 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-}
-function TransparencyIcon() {
-  return <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" strokeLinejoin="round" /><circle cx="12" cy="12" r="3" /></svg>;
-}
-function ExcellenceIcon() {
-  return <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5"><path d="m12 2 2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.5l7.1-.6L12 2z" strokeLinejoin="round" /></svg>;
 }

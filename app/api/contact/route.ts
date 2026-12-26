@@ -49,6 +49,7 @@ function notificationHtml(data: {
   email: string;
   phone: string;
   enquiryType: string;
+  property: string;
   message: string;
   timestamp: string;
 }) {
@@ -89,7 +90,8 @@ function notificationHtml(data: {
               </tr>
               ${row("Email", `<a href="mailto:${esc(data.email)}" style="color:#1B2A4A;text-decoration:none;">${esc(data.email)}</a>`)}
               ${row("Phone", esc(data.phone))}
-              ${row("Enquiry Type", esc(data.enquiryType))}
+              ${row("About", esc(data.enquiryType))}
+              ${row("Property", esc(data.property))}
               ${row("Received", data.timestamp)}
             </table>
           </td>
@@ -200,7 +202,7 @@ export async function POST(req: NextRequest) {
 
   // Destructure plainly, then derive cleaned strings below — a missing form
   // field arrives as null (not undefined), so `?? ""` guards every read.
-  const { name, email, phone, enquiryType, message, website } = body;
+  const { name, email, phone, enquiryType, property, message, website } = body;
 
   // Honeypot: real visitors never fill the hidden "website" field.
   if (String(website ?? "").trim() !== "") return NextResponse.json({ ok: true });
@@ -209,6 +211,7 @@ export async function POST(req: NextRequest) {
   const emailClean = String(email ?? "").trim();
   const phoneClean = String(phone ?? "").trim();
   const enquiryTypeClean = String(enquiryType ?? "").trim();
+  const propertyClean = String(property ?? "").trim();
   const messageClean = String(message ?? "").trim();
 
   if (!nameClean || !emailClean || !messageClean) {
@@ -232,12 +235,13 @@ export async function POST(req: NextRequest) {
     email: { value: emailClean, max: 254 },
     phone: { value: phoneClean, max: 30 },
     enquiryType: { value: enquiryTypeClean, max: 60 },
+    property: { value: propertyClean, max: 200 },
     message: { value: messageClean, max: 2000 },
   };
   for (const { value, max } of Object.values(caps)) {
     if (value.length > max) {
       return NextResponse.json(
-        { error: "Please shorten your answer — one or more fields are too long." },
+        { error: "Please shorten your answer. One or more fields are too long." },
         { status: 400 },
       );
     }
@@ -249,12 +253,13 @@ export async function POST(req: NextRequest) {
     await sendEmail({
       to: { email: ERGA_EMAIL },
       replyTo: { email: emailClean },
-      subject: `New enquiry from ${nameClean}${enquiryTypeClean ? ` — ${enquiryTypeClean}` : ""}`,
+      subject: `New enquiry from ${nameClean}${enquiryTypeClean ? `: ${enquiryTypeClean}` : ""}`,
       html: notificationHtml({
         name: nameClean,
         email: emailClean,
         phone: phoneClean,
         enquiryType: enquiryTypeClean,
+        property: propertyClean,
         message: messageClean,
         timestamp,
       }),

@@ -46,6 +46,8 @@ Never push to `master`, and never merge, without Daniel's yes.
 - `lib/site.ts`: company details, WhatsApp link, owner services switch
 - `lib/electrical.ts`: electrical services, their pages, the booking choices and the callout fee
 - `lib/faqs.ts`: questions and answers
+- `lib/contact.ts`: what a message can be about; `/contact?about=repair` opens the form on that choice
+- `components/FormParts.tsx`: labels, errors and choice lists for both forms
 - `components/BookingForm.tsx`: the four-step booking at `/book`; `/book?type=emergency` opens on the second step
 - `lib/consent.ts` and `components/AnalyticsConsent.tsx`: Google Analytics and Clarity load only after Accept
 - `lib/brevo.ts`: sends mail through Brevo

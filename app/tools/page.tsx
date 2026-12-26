@@ -41,8 +41,8 @@ const calculators = [
 const forms = [
   {
     label: "Maintenance Request",
-    desc: "Report a repair at the property you rent through Erga. Choose Tenant Enquiry on the contact form.",
-    href: "/contact",
+    desc: "Report a repair at the property you rent through Erga.",
+    href: "/contact?about=repair",
     cta: "Submit Request",
     external: false,
   },
