@@ -403,7 +403,7 @@ const ALL: Guide[] = [
       },
     ],
     footer:
-      "This guide is provided for information purposes only and does not constitute legal advice. For specific legal queries, consult a qualified attorney or contact Legal Aid South Africa.",
+      "For advice on your own lease, ask an attorney or Legal Aid South Africa.",
   },
 ];
 

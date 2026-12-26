@@ -16,7 +16,7 @@ export const metadata = pageMeta({
 const promises = [
   { title: "A visit before a price", body: "The electrician sees the job first, so the quote is for your job and not a guess." },
   { title: "The price in writing", body: "You see each item and what it costs. Nothing starts until you accept." },
-  { title: "The fee up front", body: `The callout fee is ${CALLOUT_FEE}, and you pay it only if you decline the quote.` },
+  { title: "One fee, told first", body: `The callout fee is ${CALLOUT_FEE}, and you pay it only if you decline the quote.` },
   { title: "Certificates from the right person", body: "We arrange the certificate. A qualified, registered person inspects, tests and issues it." },
 ];
 

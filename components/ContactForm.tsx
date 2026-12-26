@@ -43,7 +43,13 @@ export default function ContactForm() {
   return <Form key={topic} topic={topic} />;
 }
 
-function Form({ topic }: { topic: string }) {
+/* What the page shows until the browser has read the address. It holds the space,
+   so that nothing jumps, and it can't be sent yet. */
+export function ContactFormWaiting() {
+  return <Form topic="" waiting />;
+}
+
+function Form({ topic, waiting = false }: { topic: string; waiting?: boolean }) {
   const [values, setValues] = useState<Values>({ ...empty, topic });
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
@@ -212,7 +218,7 @@ function Form({ topic }: { topic: string }) {
         )}
       </div>
 
-      <button type="submit" disabled={sending} className="btn btn-navy justify-self-stretch disabled:opacity-60 sm:justify-self-start">
+      <button type="submit" disabled={sending || waiting} className={`btn btn-navy justify-self-stretch sm:justify-self-start ${sending ? "opacity-60" : ""}`}>
         {sending ? "Sending" : "Send message"}
       </button>
     </form>

@@ -161,6 +161,10 @@ export default function CalculatorHub() {
   return (
     <>
       <nav aria-label="Calculators" className="border-b border-line-strong bg-mist">
+        {/* Links such as /calculator#yield scroll to these */}
+        {CALCULATORS.map((item) => (
+          <span key={item.id} id={item.id} className="block" />
+        ))}
         <ul className="wrap grid grid-cols-2 gap-x-6 md:flex md:gap-10">
           {CALCULATORS.map((item) => (
             <li key={item.id}>

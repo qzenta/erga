@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import BookingForm from "@/components/BookingForm";
+import BookingForm, { BookingFormWaiting } from "@/components/BookingForm";
 import PageBanner from "@/components/PageBanner";
 import { CALLOUT_FEE } from "@/lib/electrical";
 import { SITE, mailLink, whatsappLink } from "@/lib/site";
@@ -18,8 +18,8 @@ export default function BookPage() {
       <PageBanner title="Book a callout" breadcrumbs={[{ label: "Book" }]} />
       <section className="band !pt-12 bg-white">
         <div className="wrap grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
-          <div className="lg:min-h-[640px]">
-            <Suspense fallback={null}>
+          <div className="min-h-[600px] lg:min-h-[640px]">
+            <Suspense fallback={<BookingFormWaiting />}>
               <BookingForm />
             </Suspense>
             <noscript>
